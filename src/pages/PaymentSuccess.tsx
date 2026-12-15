@@ -36,7 +36,7 @@ export default function PaymentSuccess() {
         <h1 style={{ fontSize: '1.9rem', fontWeight: 800, color: '#f8fafc', marginBottom: '0.75rem' }}>
           Payment Successful! 🎉
         </h1>
-        <p style={{ color: '#64748b', fontSize: '0.95rem', lineHeight: 1.65, marginBottom: '0.5rem' }}>
+        <p style={{ color: '#587174', fontSize: '0.95rem', lineHeight: 1.65, marginBottom: '0.5rem' }}>
           You're now on the{' '}
           <span style={{ color: '#34d399', fontWeight: 600, textTransform: 'capitalize' }}>
             {planId} ({billing})
@@ -44,19 +44,19 @@ export default function PaymentSuccess() {
           plan.
         </p>
         {tranId && (
-          <p style={{ fontSize: '0.75rem', color: '#334155', marginBottom: '2rem', fontFamily: 'monospace' }}>
+          <p style={{ fontSize: '0.75rem', color: '#2e4245', marginBottom: '2rem', fontFamily: 'monospace' }}>
             Transaction ID: {tranId}
           </p>
         )}
         {!tranId && <div style={{ marginBottom: '2rem' }} />}
 
-        <p style={{ fontSize: '0.8rem', color: '#475569', marginBottom: '2rem' }}>
+        <p style={{ fontSize: '0.8rem', color: '#435a5d', marginBottom: '2rem' }}>
           A confirmation has been sent to your email. Redirecting to dashboard in 5 s…
         </p>
 
         <button
           onClick={() => navigate('/')}
-          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.875rem 2rem', borderRadius: '0.875rem', background: 'linear-gradient(135deg,#0ea5e9,#6366f1)', color: '#fff', fontWeight: 600, fontSize: '0.9rem', border: 'none', cursor: 'pointer', boxShadow: '0 8px 24px rgba(14,165,233,0.3)' }}
+          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.875rem 2rem', borderRadius: '0.875rem', background: 'linear-gradient(135deg,#14b8a6,#10b981)', color: '#fff', fontWeight: 600, fontSize: '0.9rem', border: 'none', cursor: 'pointer', boxShadow: '0 8px 24px rgba(20,184,166,0.3)' }}
         >
           Go to Dashboard <ArrowRight style={{ width: '0.9rem', height: '0.9rem' }} />
         </button>

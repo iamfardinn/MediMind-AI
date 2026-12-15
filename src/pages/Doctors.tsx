@@ -137,7 +137,7 @@ export default function Doctors() {
   return (
     <div style={{ minHeight: '100vh', background: '#0b1221' }}>
       {/* Ambient */}
-      <div style={{ position: 'fixed', top: '-10rem', left: '50%', transform: 'translateX(-50%)', width: '800px', height: '500px', background: 'radial-gradient(ellipse, rgba(14,165,233,0.06) 0%, transparent 70%)', pointerEvents: 'none', zIndex: 0, borderRadius: '50%' }} />
+      <div style={{ position: 'fixed', top: '-10rem', left: '50%', transform: 'translateX(-50%)', width: '800px', height: '500px', background: 'radial-gradient(ellipse, rgba(20,184,166,0.06) 0%, transparent 70%)', pointerEvents: 'none', zIndex: 0, borderRadius: '50%' }} />
 
       <div style={{ position: 'relative', zIndex: 1, maxWidth: '1200px', margin: '0 auto', padding: '2rem 1.5rem 6rem' }}>
 
@@ -146,17 +146,17 @@ export default function Doctors() {
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
             <div style={{
               width: '3rem', height: '3rem', borderRadius: '1rem',
-              background: 'linear-gradient(135deg, rgba(14,165,233,0.15), rgba(99,102,241,0.1))',
-              border: '1px solid rgba(14,165,233,0.25)',
+              background: 'linear-gradient(135deg, rgba(20,184,166,0.15), rgba(16,185,129,0.1))',
+              border: '1px solid rgba(20,184,166,0.25)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}>
-              <Stethoscope style={{ width: '1.4rem', height: '1.4rem', color: '#0ea5e9' }} />
+              <Stethoscope style={{ width: '1.4rem', height: '1.4rem', color: '#14b8a6' }} />
             </div>
           </div>
           <h1 style={{ fontSize: '2rem', fontWeight: 800, color: '#f8fafc', marginBottom: '0.5rem' }}>
             Find a Doctor
           </h1>
-          <p style={{ color: '#64748b', fontSize: '1rem', maxWidth: '500px', margin: '0 auto' }}>
+          <p style={{ color: '#587174', fontSize: '1rem', maxWidth: '500px', margin: '0 auto' }}>
             Browse our network of verified specialists. Book video or in-person consultations.
           </p>
         </motion.div>
@@ -165,12 +165,12 @@ export default function Doctors() {
         <motion.div {...fadeUp(0.1)} style={{
           display: 'flex', flexWrap: 'wrap', gap: '0.875rem', marginBottom: '2rem',
           padding: '1.25rem', borderRadius: '1.25rem',
-          background: 'linear-gradient(160deg, #131f35, #0f172a)',
-          border: '1px solid rgba(51,65,85,0.5)',
+          background: 'linear-gradient(160deg, #142226, #111c1f)',
+          border: '1px solid rgba(46,66,69,0.5)',
         }}>
           {/* Search */}
           <div style={{ flex: '1 1 280px', position: 'relative' }}>
-            <Search style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', width: '1rem', height: '1rem', color: '#475569' }} />
+            <Search style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', width: '1rem', height: '1rem', color: '#435a5d' }} />
             <input
               value={searchQ}
               onChange={e => setSearchQ(e.target.value)}
@@ -178,28 +178,28 @@ export default function Doctors() {
               style={{
                 width: '100%', padding: '0.75rem 0.875rem 0.75rem 2.5rem',
                 borderRadius: '0.75rem', fontSize: '0.88rem',
-                background: 'rgba(15,23,42,0.8)', border: '1px solid rgba(51,65,85,0.6)',
-                color: '#f1f5f9', outline: 'none',
+                background: 'rgba(17,28,31,0.8)', border: '1px solid rgba(46,66,69,0.6)',
+                color: '#e6eeee', outline: 'none',
               }}
             />
           </div>
 
           {/* Specialty dropdown */}
           <div style={{ position: 'relative', flex: '0 0 auto' }}>
-            <Filter style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', width: '0.85rem', height: '0.85rem', color: '#475569', pointerEvents: 'none' }} />
+            <Filter style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', width: '0.85rem', height: '0.85rem', color: '#435a5d', pointerEvents: 'none' }} />
             <select
               value={specialty}
               onChange={e => setSpecialty(e.target.value as Specialty)}
               style={{
                 padding: '0.75rem 2rem 0.75rem 2.25rem',
                 borderRadius: '0.75rem', fontSize: '0.85rem',
-                background: 'rgba(15,23,42,0.8)', border: '1px solid rgba(51,65,85,0.6)',
-                color: '#f1f5f9', outline: 'none', appearance: 'none', cursor: 'pointer',
+                background: 'rgba(17,28,31,0.8)', border: '1px solid rgba(46,66,69,0.6)',
+                color: '#e6eeee', outline: 'none', appearance: 'none', cursor: 'pointer',
               }}
             >
               {SPECIALTIES.map(s => <option key={s} value={s}>{s}</option>)}
             </select>
-            <ChevronDown style={{ position: 'absolute', right: '0.75rem', top: '50%', transform: 'translateY(-50%)', width: '0.85rem', height: '0.85rem', color: '#475569', pointerEvents: 'none' }} />
+            <ChevronDown style={{ position: 'absolute', right: '0.75rem', top: '50%', transform: 'translateY(-50%)', width: '0.85rem', height: '0.85rem', color: '#435a5d', pointerEvents: 'none' }} />
           </div>
 
           {/* Sort */}
@@ -210,8 +210,8 @@ export default function Doctors() {
               style={{
                 padding: '0.75rem 2rem 0.75rem 0.875rem',
                 borderRadius: '0.75rem', fontSize: '0.85rem',
-                background: 'rgba(15,23,42,0.8)', border: '1px solid rgba(51,65,85,0.6)',
-                color: '#f1f5f9', outline: 'none', appearance: 'none', cursor: 'pointer',
+                background: 'rgba(17,28,31,0.8)', border: '1px solid rgba(46,66,69,0.6)',
+                color: '#e6eeee', outline: 'none', appearance: 'none', cursor: 'pointer',
               }}
             >
               <option value="rating">Top Rated</option>
@@ -219,7 +219,7 @@ export default function Doctors() {
               <option value="fee-high">Fee: High → Low</option>
               <option value="experience">Most Experienced</option>
             </select>
-            <ChevronDown style={{ position: 'absolute', right: '0.75rem', top: '50%', transform: 'translateY(-50%)', width: '0.85rem', height: '0.85rem', color: '#475569', pointerEvents: 'none' }} />
+            <ChevronDown style={{ position: 'absolute', right: '0.75rem', top: '50%', transform: 'translateY(-50%)', width: '0.85rem', height: '0.85rem', color: '#435a5d', pointerEvents: 'none' }} />
           </div>
 
           {/* Online toggle */}
@@ -227,9 +227,9 @@ export default function Doctors() {
             onClick={() => setOnlineOnly(!onlineOnly)}
             style={{
               padding: '0.75rem 1rem', borderRadius: '0.75rem', fontSize: '0.85rem', fontWeight: 600,
-              background: onlineOnly ? 'rgba(16,185,129,0.12)' : 'rgba(15,23,42,0.8)',
-              border: onlineOnly ? '1px solid rgba(16,185,129,0.4)' : '1px solid rgba(51,65,85,0.6)',
-              color: onlineOnly ? '#34d399' : '#94a3b8',
+              background: onlineOnly ? 'rgba(16,185,129,0.12)' : 'rgba(17,28,31,0.8)',
+              border: onlineOnly ? '1px solid rgba(16,185,129,0.4)' : '1px solid rgba(46,66,69,0.6)',
+              color: onlineOnly ? '#34d399' : '#7a9396',
               cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem',
               transition: 'all 0.2s',
             }}
@@ -240,9 +240,9 @@ export default function Doctors() {
         </motion.div>
 
         {/* ── Results count ── */}
-        <motion.p {...fadeUp(0.15)} style={{ color: '#64748b', fontSize: '0.85rem', marginBottom: '1.25rem' }}>
-          Showing <span style={{ color: '#f1f5f9', fontWeight: 600 }}>{filtered.length}</span> doctor{filtered.length !== 1 ? 's' : ''}
-          {specialty !== 'All' && <> in <span style={{ color: '#0ea5e9' }}>{specialty}</span></>}
+        <motion.p {...fadeUp(0.15)} style={{ color: '#587174', fontSize: '0.85rem', marginBottom: '1.25rem' }}>
+          Showing <span style={{ color: '#e6eeee', fontWeight: 600 }}>{filtered.length}</span> doctor{filtered.length !== 1 ? 's' : ''}
+          {specialty !== 'All' && <> in <span style={{ color: '#14b8a6' }}>{specialty}</span></>}
         </motion.p>
 
         {/* ── Doctor Grid ── */}
@@ -254,17 +254,17 @@ export default function Doctors() {
               whileHover={{ y: -4, transition: { duration: 0.2 } }}
               style={{
                 borderRadius: '1.25rem', overflow: 'hidden',
-                background: 'linear-gradient(160deg, #131f35, #0f172a)',
-                border: '1px solid rgba(51,65,85,0.5)',
+                background: 'linear-gradient(160deg, #142226, #111c1f)',
+                border: '1px solid rgba(46,66,69,0.5)',
                 cursor: 'pointer',
                 transition: 'border-color 0.2s, box-shadow 0.2s',
               }}
               onMouseEnter={e => {
-                e.currentTarget.style.borderColor = 'rgba(14,165,233,0.4)'
-                e.currentTarget.style.boxShadow = '0 8px 32px rgba(14,165,233,0.08)'
+                e.currentTarget.style.borderColor = 'rgba(20,184,166,0.4)'
+                e.currentTarget.style.boxShadow = '0 8px 32px rgba(20,184,166,0.08)'
               }}
               onMouseLeave={e => {
-                e.currentTarget.style.borderColor = 'rgba(51,65,85,0.5)'
+                e.currentTarget.style.borderColor = 'rgba(46,66,69,0.5)'
                 e.currentTarget.style.boxShadow = 'none'
               }}
               onClick={() => {
@@ -280,26 +280,26 @@ export default function Doctors() {
                     alt={doc.name}
                     style={{
                       width: '3.5rem', height: '3.5rem', borderRadius: '1rem',
-                      border: '2px solid rgba(14,165,233,0.3)',
+                      border: '2px solid rgba(20,184,166,0.3)',
                       flexShrink: 0,
                     }}
                   />
                   <div style={{ minWidth: 0 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.15rem' }}>
-                      <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#f1f5f9', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#e6eeee', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {doc.name}
                       </h3>
-                      <BadgeCheck style={{ width: '0.9rem', height: '0.9rem', color: '#0ea5e9', flexShrink: 0 }} />
+                      <BadgeCheck style={{ width: '0.9rem', height: '0.9rem', color: '#14b8a6', flexShrink: 0 }} />
                     </div>
-                    <p style={{ fontSize: '0.82rem', color: '#0ea5e9', fontWeight: 600 }}>
+                    <p style={{ fontSize: '0.82rem', color: '#14b8a6', fontWeight: 600 }}>
                       {doc.specialtyIcon} {doc.specialty}
                     </p>
-                    <p style={{ fontSize: '0.75rem', color: '#475569' }}>{doc.degree}</p>
+                    <p style={{ fontSize: '0.75rem', color: '#435a5d' }}>{doc.degree}</p>
                   </div>
                 </div>
 
                 {/* Hospital + experience */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1rem', fontSize: '0.78rem', color: '#64748b' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1rem', fontSize: '0.78rem', color: '#587174' }}>
                   <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                     <Building2 style={{ width: '0.8rem', height: '0.8rem' }} /> {doc.hospital}
                   </span>
@@ -319,11 +319,11 @@ export default function Doctors() {
                       <Star style={{ width: '0.75rem', height: '0.75rem', color: '#facc15', fill: '#facc15' }} />
                       <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#facc15' }}>{doc.rating}</span>
                     </div>
-                    <span style={{ fontSize: '0.72rem', color: '#475569' }}>({doc.reviewCount} reviews)</span>
+                    <span style={{ fontSize: '0.72rem', color: '#435a5d' }}>({doc.reviewCount} reviews)</span>
                   </div>
                   <div style={{ textAlign: 'right' }}>
                     <span style={{ fontSize: '1.15rem', fontWeight: 800, color: '#f8fafc' }}>${doc.consultationFee}</span>
-                    <span style={{ fontSize: '0.72rem', color: '#475569' }}>/visit</span>
+                    <span style={{ fontSize: '0.72rem', color: '#435a5d' }}>/visit</span>
                   </div>
                 </div>
 
@@ -341,9 +341,9 @@ export default function Doctors() {
                   {doc.tags.map(t => (
                     <span key={t} style={{
                       padding: '0.2rem 0.6rem', borderRadius: '999px', fontSize: '0.68rem', fontWeight: 600,
-                      background: t === 'Top Rated' ? 'rgba(250,204,21,0.08)' : 'rgba(14,165,233,0.08)',
-                      border: `1px solid ${t === 'Top Rated' ? 'rgba(250,204,21,0.2)' : 'rgba(14,165,233,0.18)'}`,
-                      color: t === 'Top Rated' ? '#fbbf24' : '#94a3b8',
+                      background: t === 'Top Rated' ? 'rgba(250,204,21,0.08)' : 'rgba(20,184,166,0.08)',
+                      border: `1px solid ${t === 'Top Rated' ? 'rgba(250,204,21,0.2)' : 'rgba(20,184,166,0.18)'}`,
+                      color: t === 'Top Rated' ? '#fbbf24' : '#7a9396',
                     }}>
                       {t}
                     </span>
@@ -351,7 +351,7 @@ export default function Doctors() {
                   <span style={{
                     marginLeft: 'auto',
                     display: 'flex', alignItems: 'center', gap: '0.3rem',
-                    fontSize: '0.72rem', color: '#475569',
+                    fontSize: '0.72rem', color: '#435a5d',
                   }}>
                     <Globe style={{ width: '0.7rem', height: '0.7rem' }} />
                     {doc.languages.slice(0, 2).join(', ')}{doc.languages.length > 2 ? ` +${doc.languages.length - 2}` : ''}
@@ -364,14 +364,14 @@ export default function Doctors() {
 
         {filtered.length === 0 && (
           <motion.div {...fadeUp(0)} style={{ textAlign: 'center', padding: '4rem 1rem' }}>
-            <Stethoscope style={{ width: '3rem', height: '3rem', color: '#334155', margin: '0 auto 1rem' }} />
-            <p style={{ color: '#64748b', fontSize: '1rem' }}>No doctors found matching your criteria.</p>
+            <Stethoscope style={{ width: '3rem', height: '3rem', color: '#2e4245', margin: '0 auto 1rem' }} />
+            <p style={{ color: '#587174', fontSize: '1rem' }}>No doctors found matching your criteria.</p>
             <button
               onClick={() => { setSearchQ(''); setSpecialty('All'); setOnlineOnly(false) }}
               style={{
                 marginTop: '1rem', padding: '0.625rem 1.5rem', borderRadius: '0.75rem',
-                background: 'rgba(14,165,233,0.1)', border: '1px solid rgba(14,165,233,0.25)',
-                color: '#38bdf8', fontSize: '0.88rem', fontWeight: 600, cursor: 'pointer',
+                background: 'rgba(20,184,166,0.1)', border: '1px solid rgba(20,184,166,0.25)',
+                color: '#2dd4bf', fontSize: '0.88rem', fontWeight: 600, cursor: 'pointer',
               }}
             >
               Clear Filters
@@ -404,13 +404,13 @@ export default function Doctors() {
               style={{
                 width: '100%', maxWidth: '560px', maxHeight: '90vh', overflowY: 'auto',
                 borderRadius: '1.5rem',
-                background: 'linear-gradient(160deg, #131f35 0%, #0f172a 100%)',
-                border: '1px solid rgba(51,65,85,0.6)',
+                background: 'linear-gradient(160deg, #142226 0%, #111c1f 100%)',
+                border: '1px solid rgba(46,66,69,0.6)',
                 boxShadow: '0 32px 80px rgba(0,0,0,0.6)',
               }}
             >
               {/* Top bar */}
-              <div style={{ height: '4px', background: 'linear-gradient(90deg, #0ea5e9, #6366f1)' }} />
+              <div style={{ height: '4px', background: 'linear-gradient(90deg, #14b8a6, #10b981)' }} />
 
               {bookingSuccess ? (
                 /* ── Success state ── */
@@ -431,10 +431,10 @@ export default function Doctors() {
                   <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#f8fafc', marginBottom: '0.5rem' }}>
                     Appointment Booked! 🎉
                   </h3>
-                  <p style={{ color: '#94a3b8', fontSize: '0.9rem', marginBottom: '0.25rem' }}>
+                  <p style={{ color: '#7a9396', fontSize: '0.9rem', marginBottom: '0.25rem' }}>
                     {selectedDoctor.name} · {selectedDoctor.specialty}
                   </p>
-                  <p style={{ color: '#64748b', fontSize: '0.85rem', marginBottom: '2rem' }}>
+                  <p style={{ color: '#587174', fontSize: '0.85rem', marginBottom: '2rem' }}>
                     {new Date(bookingDate + 'T00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })} at {bookingSlot}
                   </p>
                   <div style={{ display: 'flex', gap: '0.75rem' }}>
@@ -442,8 +442,8 @@ export default function Doctors() {
                       onClick={() => navigate('/my-dashboard')}
                       style={{
                         flex: 1, padding: '0.875rem', borderRadius: '0.875rem',
-                        background: 'rgba(14,165,233,0.1)', border: '1px solid rgba(14,165,233,0.25)',
-                        color: '#38bdf8', fontWeight: 600, fontSize: '0.88rem', cursor: 'pointer',
+                        background: 'rgba(20,184,166,0.1)', border: '1px solid rgba(20,184,166,0.25)',
+                        color: '#2dd4bf', fontWeight: 600, fontSize: '0.88rem', cursor: 'pointer',
                       }}
                     >
                       My Dashboard
@@ -452,9 +452,9 @@ export default function Doctors() {
                       onClick={closeModal}
                       style={{
                         flex: 1, padding: '0.875rem', borderRadius: '0.875rem',
-                        background: 'linear-gradient(135deg, #0ea5e9, #6366f1)',
+                        background: 'linear-gradient(135deg, #14b8a6, #10b981)',
                         color: '#fff', fontWeight: 700, fontSize: '0.88rem', border: 'none', cursor: 'pointer',
-                        boxShadow: '0 8px 24px rgba(14,165,233,0.3)',
+                        boxShadow: '0 8px 24px rgba(20,184,166,0.3)',
                       }}
                     >
                       Browse More
@@ -467,8 +467,8 @@ export default function Doctors() {
                   {/* Close */}
                   <button onClick={closeModal} style={{
                     position: 'absolute', top: '1.25rem', right: '1.25rem',
-                    background: 'rgba(51,65,85,0.4)', border: 'none', borderRadius: '0.5rem',
-                    padding: '0.4rem', cursor: 'pointer', color: '#94a3b8',
+                    background: 'rgba(46,66,69,0.4)', border: 'none', borderRadius: '0.5rem',
+                    padding: '0.4rem', cursor: 'pointer', color: '#7a9396',
                   }}>
                     <X style={{ width: '1rem', height: '1rem' }} />
                   </button>
@@ -478,16 +478,16 @@ export default function Doctors() {
                     <img
                       src={avatarUrl(selectedDoctor.photoSeed)}
                       alt={selectedDoctor.name}
-                      style={{ width: '4rem', height: '4rem', borderRadius: '1rem', border: '2px solid rgba(14,165,233,0.3)', flexShrink: 0 }}
+                      style={{ width: '4rem', height: '4rem', borderRadius: '1rem', border: '2px solid rgba(20,184,166,0.3)', flexShrink: 0 }}
                     />
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.15rem' }}>
-                        <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#f1f5f9' }}>{selectedDoctor.name}</h3>
-                        <BadgeCheck style={{ width: '1rem', height: '1rem', color: '#0ea5e9' }} />
+                        <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#e6eeee' }}>{selectedDoctor.name}</h3>
+                        <BadgeCheck style={{ width: '1rem', height: '1rem', color: '#14b8a6' }} />
                       </div>
-                      <p style={{ fontSize: '0.85rem', color: '#0ea5e9', fontWeight: 600 }}>{selectedDoctor.specialtyIcon} {selectedDoctor.specialty}</p>
-                      <p style={{ fontSize: '0.78rem', color: '#475569' }}>{selectedDoctor.degree} · {selectedDoctor.hospital}</p>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginTop: '0.5rem', fontSize: '0.78rem', color: '#64748b' }}>
+                      <p style={{ fontSize: '0.85rem', color: '#14b8a6', fontWeight: 600 }}>{selectedDoctor.specialtyIcon} {selectedDoctor.specialty}</p>
+                      <p style={{ fontSize: '0.78rem', color: '#435a5d' }}>{selectedDoctor.degree} · {selectedDoctor.hospital}</p>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginTop: '0.5rem', fontSize: '0.78rem', color: '#587174' }}>
                         <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
                           <Star style={{ width: '0.75rem', height: '0.75rem', color: '#facc15', fill: '#facc15' }} />
                           {selectedDoctor.rating} ({selectedDoctor.reviewCount})
@@ -502,16 +502,16 @@ export default function Doctors() {
 
                   {/* Bio */}
                   <p style={{
-                    fontSize: '0.82rem', color: '#94a3b8', lineHeight: 1.6,
+                    fontSize: '0.82rem', color: '#7a9396', lineHeight: 1.6,
                     padding: '1rem', borderRadius: '0.875rem',
-                    background: 'rgba(15,23,42,0.6)', border: '1px solid rgba(51,65,85,0.4)',
+                    background: 'rgba(17,28,31,0.6)', border: '1px solid rgba(46,66,69,0.4)',
                     marginBottom: '1.5rem',
                   }}>
                     {selectedDoctor.bio}
                   </p>
 
                   {/* Consultation type */}
-                  <p style={{ fontSize: '0.78rem', color: '#94a3b8', fontWeight: 600, letterSpacing: '0.03em', marginBottom: '0.625rem' }}>CONSULTATION TYPE</p>
+                  <p style={{ fontSize: '0.78rem', color: '#7a9396', fontWeight: 600, letterSpacing: '0.03em', marginBottom: '0.625rem' }}>CONSULTATION TYPE</p>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '1.5rem' }}>
                     {(['video', 'in-person'] as const).map(t => (
                       <button
@@ -520,9 +520,9 @@ export default function Doctors() {
                         disabled={t === 'video' && !selectedDoctor.online}
                         style={{
                           padding: '0.75rem', borderRadius: '0.75rem',
-                          background: bookingType === t ? 'rgba(14,165,233,0.1)' : 'rgba(15,23,42,0.5)',
-                          border: bookingType === t ? '2px solid rgba(14,165,233,0.5)' : '1px solid rgba(51,65,85,0.5)',
-                          color: bookingType === t ? '#38bdf8' : '#64748b',
+                          background: bookingType === t ? 'rgba(20,184,166,0.1)' : 'rgba(17,28,31,0.5)',
+                          border: bookingType === t ? '2px solid rgba(20,184,166,0.5)' : '1px solid rgba(46,66,69,0.5)',
+                          color: bookingType === t ? '#2dd4bf' : '#587174',
                           fontWeight: 600, fontSize: '0.85rem', cursor: 'pointer',
                           display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
                           opacity: (t === 'video' && !selectedDoctor.online) ? 0.4 : 1,
@@ -536,7 +536,7 @@ export default function Doctors() {
                   </div>
 
                   {/* Date picker */}
-                  <p style={{ fontSize: '0.78rem', color: '#94a3b8', fontWeight: 600, letterSpacing: '0.03em', marginBottom: '0.625rem' }}>SELECT DATE</p>
+                  <p style={{ fontSize: '0.78rem', color: '#7a9396', fontWeight: 600, letterSpacing: '0.03em', marginBottom: '0.625rem' }}>SELECT DATE</p>
                   <div style={{ display: 'flex', gap: '0.5rem', overflowX: 'auto', paddingBottom: '0.5rem', marginBottom: '1.25rem' }}>
                     {getNextDates(selectedDoctor.availableDays).map(d => (
                       <button
@@ -544,14 +544,14 @@ export default function Doctors() {
                         onClick={() => { setBookingDate(d.iso); setBookingSlot('') }}
                         style={{
                           padding: '0.625rem 1rem', borderRadius: '0.75rem', flexShrink: 0,
-                          background: bookingDate === d.iso ? 'rgba(14,165,233,0.15)' : 'rgba(15,23,42,0.5)',
-                          border: bookingDate === d.iso ? '2px solid rgba(14,165,233,0.5)' : '1px solid rgba(51,65,85,0.5)',
-                          color: bookingDate === d.iso ? '#38bdf8' : '#94a3b8',
+                          background: bookingDate === d.iso ? 'rgba(20,184,166,0.15)' : 'rgba(17,28,31,0.5)',
+                          border: bookingDate === d.iso ? '2px solid rgba(20,184,166,0.5)' : '1px solid rgba(46,66,69,0.5)',
+                          color: bookingDate === d.iso ? '#2dd4bf' : '#7a9396',
                           fontWeight: 600, fontSize: '0.82rem', cursor: 'pointer',
                           textAlign: 'center', transition: 'all 0.2s',
                         }}
                       >
-                        <div style={{ fontSize: '0.68rem', color: bookingDate === d.iso ? '#38bdf8' : '#475569', marginBottom: '0.15rem' }}>{d.day}</div>
+                        <div style={{ fontSize: '0.68rem', color: bookingDate === d.iso ? '#2dd4bf' : '#435a5d', marginBottom: '0.15rem' }}>{d.day}</div>
                         {d.label}
                       </button>
                     ))}
@@ -560,7 +560,7 @@ export default function Doctors() {
                   {/* Time slots */}
                   {bookingDate && (
                     <>
-                      <p style={{ fontSize: '0.78rem', color: '#94a3b8', fontWeight: 600, letterSpacing: '0.03em', marginBottom: '0.625rem' }}>SELECT TIME</p>
+                      <p style={{ fontSize: '0.78rem', color: '#7a9396', fontWeight: 600, letterSpacing: '0.03em', marginBottom: '0.625rem' }}>SELECT TIME</p>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.25rem' }}>
                         {selectedDoctor.slots.map(s => (
                           <button
@@ -568,9 +568,9 @@ export default function Doctors() {
                             onClick={() => setBookingSlot(s)}
                             style={{
                               padding: '0.5rem 0.875rem', borderRadius: '0.625rem',
-                              background: bookingSlot === s ? 'rgba(14,165,233,0.15)' : 'rgba(15,23,42,0.5)',
-                              border: bookingSlot === s ? '2px solid rgba(14,165,233,0.5)' : '1px solid rgba(51,65,85,0.5)',
-                              color: bookingSlot === s ? '#38bdf8' : '#94a3b8',
+                              background: bookingSlot === s ? 'rgba(20,184,166,0.15)' : 'rgba(17,28,31,0.5)',
+                              border: bookingSlot === s ? '2px solid rgba(20,184,166,0.5)' : '1px solid rgba(46,66,69,0.5)',
+                              color: bookingSlot === s ? '#2dd4bf' : '#7a9396',
                               fontWeight: 600, fontSize: '0.82rem', cursor: 'pointer',
                               transition: 'all 0.2s',
                             }}
@@ -583,7 +583,7 @@ export default function Doctors() {
                   )}
 
                   {/* Notes */}
-                  <p style={{ fontSize: '0.78rem', color: '#94a3b8', fontWeight: 600, letterSpacing: '0.03em', marginBottom: '0.625rem' }}>NOTES (OPTIONAL)</p>
+                  <p style={{ fontSize: '0.78rem', color: '#7a9396', fontWeight: 600, letterSpacing: '0.03em', marginBottom: '0.625rem' }}>NOTES (OPTIONAL)</p>
                   <textarea
                     value={bookingNotes}
                     onChange={e => setBookingNotes(e.target.value)}
@@ -591,8 +591,8 @@ export default function Doctors() {
                     rows={3}
                     style={{
                       width: '100%', padding: '0.875rem', borderRadius: '0.75rem',
-                      background: 'rgba(15,23,42,0.8)', border: '1px solid rgba(51,65,85,0.6)',
-                      color: '#f1f5f9', fontSize: '0.85rem', resize: 'vertical', outline: 'none',
+                      background: 'rgba(17,28,31,0.8)', border: '1px solid rgba(46,66,69,0.6)',
+                      color: '#e6eeee', fontSize: '0.85rem', resize: 'vertical', outline: 'none',
                       marginBottom: '1.5rem',
                     }}
                   />
@@ -610,7 +610,7 @@ export default function Doctors() {
                         onClick={() => navigate('/login')}
                         style={{
                           padding: '0.625rem 1.5rem', borderRadius: '0.75rem',
-                          background: 'linear-gradient(135deg, #0ea5e9, #6366f1)',
+                          background: 'linear-gradient(135deg, #14b8a6, #10b981)',
                           color: '#fff', fontWeight: 600, fontSize: '0.85rem', border: 'none', cursor: 'pointer',
                         }}
                       >
@@ -636,12 +636,12 @@ export default function Doctors() {
                       disabled={!bookingDate || !bookingSlot || bookingLoading}
                       style={{
                         width: '100%', padding: '1rem', borderRadius: '0.875rem',
-                        background: (!bookingDate || !bookingSlot) ? 'rgba(51,65,85,0.5)' : 'linear-gradient(135deg, #0ea5e9, #6366f1)',
+                        background: (!bookingDate || !bookingSlot) ? 'rgba(46,66,69,0.5)' : 'linear-gradient(135deg, #14b8a6, #10b981)',
                         color: '#fff', fontWeight: 700, fontSize: '0.95rem', border: 'none',
                         cursor: (!bookingDate || !bookingSlot || bookingLoading) ? 'not-allowed' : 'pointer',
                         opacity: (!bookingDate || !bookingSlot) ? 0.5 : 1,
                         display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
-                        boxShadow: (!bookingDate || !bookingSlot) ? 'none' : '0 8px 28px rgba(14,165,233,0.3)',
+                        boxShadow: (!bookingDate || !bookingSlot) ? 'none' : '0 8px 28px rgba(20,184,166,0.3)',
                         transition: 'all 0.2s',
                       }}
                     >

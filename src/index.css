@@ -1,15 +1,85 @@
 @import "tailwindcss";
 
+/* MediMind palette: teal + mint on teal-tinted dark. Old color names point at it. */
 @theme {
-  --color-primary: #0ea5e9;
-  --color-primary-dark: #0284c7;
-  --color-secondary: #6366f1;
+  --color-sky-50: #f0fdfa;
+  --color-sky-100: #ccfbf1;
+  --color-sky-200: #99f6e4;
+  --color-sky-300: #5eead4;
+  --color-sky-400: #2dd4bf;
+  --color-sky-500: #14b8a6;
+  --color-sky-600: #0d9488;
+  --color-sky-700: #0f766e;
+  --color-sky-800: #115e59;
+  --color-sky-900: #134e4a;
+  --color-sky-950: #042f2e;
+  --color-indigo-50: #ecfdf5;
+  --color-indigo-100: #d1fae5;
+  --color-indigo-200: #a7f3d0;
+  --color-indigo-300: #6ee7b7;
+  --color-indigo-400: #34d399;
+  --color-indigo-500: #10b981;
+  --color-indigo-600: #059669;
+  --color-indigo-700: #047857;
+  --color-indigo-800: #065f46;
+  --color-indigo-900: #064e3b;
+  --color-indigo-950: #022c22;
+  --color-blue-50: #ecfeff;
+  --color-blue-100: #cffafe;
+  --color-blue-200: #a5f3fc;
+  --color-blue-300: #67e8f9;
+  --color-blue-400: #22d3ee;
+  --color-blue-500: #06b6d4;
+  --color-blue-600: #0891b2;
+  --color-blue-700: #0e7490;
+  --color-blue-800: #155e75;
+  --color-blue-900: #164e63;
+  --color-blue-950: #083344;
+  --color-violet-50: #ecfeff;
+  --color-violet-100: #cffafe;
+  --color-violet-200: #a5f3fc;
+  --color-violet-300: #67e8f9;
+  --color-violet-400: #22d3ee;
+  --color-violet-500: #06b6d4;
+  --color-violet-600: #0891b2;
+  --color-violet-700: #0e7490;
+  --color-violet-800: #155e75;
+  --color-violet-900: #164e63;
+  --color-violet-950: #083344;
+  --color-purple-50: #ecfeff;
+  --color-purple-100: #cffafe;
+  --color-purple-200: #a5f3fc;
+  --color-purple-300: #67e8f9;
+  --color-purple-400: #22d3ee;
+  --color-purple-500: #06b6d4;
+  --color-purple-600: #0891b2;
+  --color-purple-700: #0e7490;
+  --color-purple-800: #155e75;
+  --color-purple-900: #164e63;
+  --color-purple-950: #083344;
+  --color-slate-50: #f3f7f7;
+  --color-slate-100: #e6eeee;
+  --color-slate-200: #cbd8d9;
+  --color-slate-300: #a3b6b8;
+  --color-slate-400: #7a9396;
+  --color-slate-500: #587174;
+  --color-slate-600: #435a5d;
+  --color-slate-700: #2e4245;
+  --color-slate-800: #1c2b2e;
+  --color-slate-900: #111c1f;
+  --color-slate-950: #0a1214;
+}
+
+@theme {
+  --color-primary: #14b8a6;
+  --color-primary-dark: #0d9488;
+  --color-secondary: #10b981;
   --color-accent: #10b981;
   --color-danger: #ef4444;
   --color-warning: #f59e0b;
-  --color-surface: #0f172a;
-  --color-surface-2: #1e293b;
-  --color-surface-3: #334155;
+  --color-surface: #111c1f;
+  --color-surface-2: #1c2b2e;
+  --color-surface-3: #2e4245;
   --font-sans: 'Inter', system-ui, sans-serif;
 }
 
@@ -30,8 +100,8 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   font-family: 'Inter', system-ui, sans-serif;
-  background-color: #0f172a;
-  color: #f1f5f9;
+  background-color: #111c1f;
+  color: #e6eeee;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -61,7 +131,7 @@ input, textarea, select {
 input::-webkit-inner-spin-button,
 input::-webkit-outer-spin-button { -webkit-appearance: none; }
 button:focus-visible, a:focus-visible {
-  outline: 2px solid #0ea5e9;
+  outline: 2px solid #14b8a6;
   outline-offset: 2px;
 }
 
@@ -74,7 +144,7 @@ button:focus-visible, a:focus-visible {
 .chat-bubble-md strong { color: #fff; font-weight: 700; }
 .chat-bubble-md h1,
 .chat-bubble-md h2,
-.chat-bubble-md h3 { color: #7dd3fc; font-weight: 700; margin: 0.5rem 0 0.2rem; }
+.chat-bubble-md h3 { color: #5eead4; font-weight: 700; margin: 0.5rem 0 0.2rem; }
 .chat-bubble-md code {
   color: #6ee7b7;
   background: rgba(16,185,129,0.12);
@@ -83,32 +153,32 @@ button:focus-visible, a:focus-visible {
   font-size: 0.78rem;
 }
 ::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: #1e293b; }
-::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #475569; }
+::-webkit-scrollbar-track { background: #1c2b2e; }
+::-webkit-scrollbar-thumb { background: #2e4245; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #435a5d; }
 
 /* Utilities */
 .glass {
-  background: rgba(30, 41, 59, 0.7);
+  background: rgba(28, 43, 46, 0.7);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(148, 163, 184, 0.1);
+  border: 1px solid rgba(122, 147, 150, 0.1);
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  background: linear-gradient(135deg, #14b8a6, #10b981);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .glow {
-  box-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
+  box-shadow: 0 0 20px rgba(20, 184, 166, 0.3);
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 5px rgba(14, 165, 233, 0.3); }
-  50%       { box-shadow: 0 0 20px rgba(14, 165, 233, 0.8); }
+  0%, 100% { box-shadow: 0 0 5px rgba(20, 184, 166, 0.3); }
+  50%       { box-shadow: 0 0 20px rgba(20, 184, 166, 0.8); }
 }
 .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
 
@@ -159,7 +229,7 @@ button:focus-visible, a:focus-visible {
   animation: float-gentle 4s ease-in-out infinite;
 }
 .shimmer-bg {
-  background: linear-gradient(90deg, transparent 25%, rgba(14,165,233,0.05) 50%, transparent 75%);
+  background: linear-gradient(90deg, transparent 25%, rgba(20,184,166,0.05) 50%, transparent 75%);
   background-size: 200% 100%;
   animation: shimmer 3s ease-in-out infinite;
 }
@@ -186,6 +256,6 @@ button:focus-visible, a:focus-visible {
 /* Smooth section divider */
 .section-divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(14,165,233,0.2), rgba(99,102,241,0.2), transparent);
+  background: linear-gradient(90deg, transparent, rgba(20,184,166,0.2), rgba(16,185,129,0.2), transparent);
   margin: 4rem 0;
 }

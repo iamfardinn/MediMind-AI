@@ -91,7 +91,7 @@ function Field({ label, icon: Icon, iconColor, hint, children }: {
 // ── Section divider ───────────────────────────────────────────────────────────
 function Divider() {
   return (
-    <div style={{ height: '1px', background: 'linear-gradient(90deg, transparent, rgba(51,65,85,0.7), transparent)', margin: '0.5rem 0' }} />
+    <div style={{ height: '1px', background: 'linear-gradient(90deg, transparent, rgba(46,66,69,0.7), transparent)', margin: '0.5rem 0' }} />
   )
 }
 
@@ -99,8 +99,8 @@ function Divider() {
 function LoggedOutGate() {
   const steps = [
     { num: '01', title: 'Describe symptoms', desc: 'Tell us what you feel', color: '#10b981' },
-    { num: '02', title: 'AI analyzes',        desc: 'Models cross-reference data', color: '#0ea5e9' },
-    { num: '03', title: 'Get assessment',     desc: 'Urgency & next steps', color: '#6366f1' },
+    { num: '02', title: 'AI analyzes',        desc: 'Models cross-reference data', color: '#14b8a6' },
+    { num: '03', title: 'Get assessment',     desc: 'Urgency & next steps', color: '#10b981' },
   ]
   const features = [
     { icon: Stethoscope, text: 'AI-powered symptom analysis' },
@@ -116,11 +116,11 @@ function LoggedOutGate() {
         <div className="absolute top-0 left-1/4 rounded-full opacity-25"
              style={{ width: '44rem', height: '32rem', background: 'radial-gradient(ellipse, rgba(16,185,129,.14) 0%, transparent 70%)' }} />
         <div className="absolute bottom-0 right-1/4 rounded-full opacity-20"
-             style={{ width: '38rem', height: '32rem', background: 'radial-gradient(circle, rgba(14,165,233,.1) 0%, transparent 70%)' }} />
+             style={{ width: '38rem', height: '32rem', background: 'radial-gradient(circle, rgba(20,184,166,.1) 0%, transparent 70%)' }} />
         {[
           { size: 5, x: '14%', y: '22%', delay: 0,   c: 'rgba(16,185,129,.11)' },
-          { size: 7, x: '82%', y: '18%', delay: 2,   c: 'rgba(14,165,233,.07)' },
-          { size: 4, x: '66%', y: '68%', delay: 1,   c: 'rgba(99,102,241,.09)' },
+          { size: 7, x: '82%', y: '18%', delay: 2,   c: 'rgba(20,184,166,.07)' },
+          { size: 4, x: '66%', y: '68%', delay: 1,   c: 'rgba(16,185,129,.09)' },
           { size: 3, x: '28%', y: '74%', delay: 3,   c: 'rgba(16,185,129,.09)' },
         ].map((o, i) => (
           <motion.div key={i} className="absolute rounded-full"
@@ -129,7 +129,7 @@ function LoggedOutGate() {
             transition={{ duration: 7, repeat: Infinity, delay: o.delay, ease: 'easeInOut' }} />
         ))}
         <div className="absolute inset-0 opacity-[0.025]"
-             style={{ backgroundImage: 'linear-gradient(rgba(148,163,184,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.5) 1px,transparent 1px)', backgroundSize: '60px 60px' }} />
+             style={{ backgroundImage: 'linear-gradient(rgba(122,147,150,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(122,147,150,.5) 1px,transparent 1px)', backgroundSize: '60px 60px' }} />
       </div>
 
       <div style={{ position: 'relative', zIndex: 10, width: '100%', maxWidth: '860px', margin: '0 auto', padding: 'clamp(3rem,8vw,5rem) clamp(1.25rem,5vw,3rem)' }}>
@@ -147,7 +147,7 @@ function LoggedOutGate() {
             <span className="relative inline-block">
               <span className="bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 bg-clip-text text-transparent">instantly</span>
               <motion.span className="absolute -bottom-1 left-0 h-[2.5px] rounded-full"
-                style={{ background: 'linear-gradient(90deg,#10b981,#0ea5e9)' }}
+                style={{ background: 'linear-gradient(90deg,#10b981,#14b8a6)' }}
                 initial={{ width: 0 }} animate={{ width: '100%' }}
                 transition={{ delay: .75, duration: .55, ease: [.22,1,.36,1] }} />
             </span>
@@ -166,10 +166,10 @@ function LoggedOutGate() {
                 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: .36 + i * .1 }}
                 className="relative flex flex-col items-center text-center rounded-2xl"
-                style={{ background: 'rgba(15,23,42,.55)', border: '1px solid rgba(51,65,85,.38)', backdropFilter: 'blur(10px)', padding: '1.75rem 1rem' }}>
+                style={{ background: 'rgba(17,28,31,.55)', border: '1px solid rgba(46,66,69,.38)', backdropFilter: 'blur(10px)', padding: '1.75rem 1rem' }}>
                 <span style={{ fontSize: '1.75rem', fontWeight: 900, color: step.color, opacity: 0.22, lineHeight: 1, marginBottom: '0.5rem', display: 'block' }}>{step.num}</span>
                 <h3 className="text-xs sm:text-sm font-bold text-white mb-1 leading-snug">{step.title}</h3>
-                <p style={{ fontSize: '0.75rem', color: '#64748b', lineHeight: 1.5, margin: 0 }}>{step.desc}</p>
+                <p style={{ fontSize: '0.75rem', color: '#587174', lineHeight: 1.5, margin: 0 }}>{step.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -182,24 +182,24 @@ function LoggedOutGate() {
             <div className="absolute -inset-4 rounded-3xl opacity-20"
                  style={{ background: 'radial-gradient(ellipse, rgba(16,185,129,.1), transparent 70%)', filter: 'blur(22px)' }} />
             <div className="relative rounded-2xl p-6 sm:p-8 flex flex-col gap-6"
-                 style={{ background: 'rgba(15,23,42,.6)', border: '1px solid rgba(51,65,85,.4)', backdropFilter: 'blur(18px)' }}>
+                 style={{ background: 'rgba(17,28,31,.6)', border: '1px solid rgba(46,66,69,.4)', backdropFilter: 'blur(18px)' }}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {features.map((f, i) => (
                   <motion.div key={f.text}
                     initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: .62 + i * .07 }}
                     className="flex items-center gap-2.5 p-3.5 rounded-xl"
-                    style={{ background: 'rgba(15,23,42,.5)', border: '1px solid rgba(51,65,85,.4)' }}>
+                    style={{ background: 'rgba(17,28,31,.5)', border: '1px solid rgba(46,66,69,.4)' }}>
                     <f.icon className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span className="text-xs text-slate-300 font-medium leading-tight">{f.text}</span>
                   </motion.div>
                 ))}
               </div>
-              <div className="h-px w-full" style={{ background: 'linear-gradient(90deg,transparent,rgba(51,65,85,.5),transparent)' }} />
+              <div className="h-px w-full" style={{ background: 'linear-gradient(90deg,transparent,rgba(46,66,69,.5),transparent)' }} />
               <div className="flex flex-col items-center gap-3">
                 <Link to="/login"
                   className="group w-full flex items-center justify-center gap-2 py-3.5 rounded-xl text-white font-semibold text-sm transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl"
-                  style={{ background: 'linear-gradient(135deg,#10b981,#0ea5e9)', boxShadow: '0 6px 24px rgba(16,185,129,.22)' }}>
+                  style={{ background: 'linear-gradient(135deg,#10b981,#14b8a6)', boxShadow: '0 6px 24px rgba(16,185,129,.22)' }}>
                   Sign In to Analyze Symptoms
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
@@ -229,18 +229,18 @@ function LoggedOutGate() {
 // ── Free-plan upgrade gate ────────────────────────────────────────────────────
 function FreePlanGate() {
   const plans = [
-    { name: 'Standard', price: '$9.99/mo', color: '#0ea5e9', features: ['Symptom Analyzer', 'Unlimited AI Chat', 'Health Reports'] },
-    { name: 'Premium',  price: '$19.99/mo', color: '#8b5cf6', features: ['Everything in Standard', 'Doctor Consultations', 'Priority Support'] },
+    { name: 'Standard', price: '$9.99/mo', color: '#14b8a6', features: ['Symptom Analyzer', 'Unlimited AI Chat', 'Health Reports'] },
+    { name: 'Premium',  price: '$19.99/mo', color: '#06b6d4', features: ['Everything in Standard', 'Doctor Consultations', 'Priority Support'] },
   ]
   return (
     <div className="w-full min-h-screen relative overflow-hidden flex flex-col items-center">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 rounded-full opacity-25"
-             style={{ width: '44rem', height: '32rem', background: 'radial-gradient(ellipse, rgba(139,92,246,0.12) 0%, transparent 70%)' }} />
+             style={{ width: '44rem', height: '32rem', background: 'radial-gradient(ellipse, rgba(6,182,212,0.12) 0%, transparent 70%)' }} />
         {[
-          { size: 6, x: '18%', y: '28%', delay: 0,   color: 'rgba(139,92,246,0.1)' },
-          { size: 5, x: '72%', y: '55%', delay: 1.5, color: 'rgba(14,165,233,0.08)' },
-          { size: 4, x: '50%', y: '70%', delay: 0.8, color: 'rgba(99,102,241,0.07)' },
+          { size: 6, x: '18%', y: '28%', delay: 0,   color: 'rgba(6,182,212,0.1)' },
+          { size: 5, x: '72%', y: '55%', delay: 1.5, color: 'rgba(20,184,166,0.08)' },
+          { size: 4, x: '50%', y: '70%', delay: 0.8, color: 'rgba(16,185,129,0.07)' },
         ].map((orb, i) => (
           <motion.div key={i} className="absolute rounded-full"
             style={{ width: `${orb.size}rem`, height: `${orb.size}rem`, left: orb.x, top: orb.y, background: orb.color, filter: 'blur(24px)' }}
@@ -248,7 +248,7 @@ function FreePlanGate() {
             transition={{ duration: 7, repeat: Infinity, delay: orb.delay, ease: 'easeInOut' }} />
         ))}
         <div className="absolute inset-0 opacity-[0.025]"
-             style={{ backgroundImage: 'linear-gradient(rgba(148,163,184,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.5) 1px, transparent 1px)', backgroundSize: '60px 60px' }} />
+             style={{ backgroundImage: 'linear-gradient(rgba(122,147,150,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(122,147,150,0.5) 1px, transparent 1px)', backgroundSize: '60px 60px' }} />
       </div>
 
       <div className="relative z-10 w-full flex flex-col items-center gap-10 sm:gap-14 px-5 sm:px-8 pt-24 sm:pt-32 pb-20 max-w-4xl mx-auto">
@@ -260,7 +260,7 @@ function FreePlanGate() {
             transition={{ delay: .1, type: 'spring', stiffness: 200 }}
             className="relative inline-flex mb-6">
             <div className="w-20 h-20 rounded-3xl flex items-center justify-center"
-                 style={{ background: 'linear-gradient(135deg, rgba(139,92,246,.18), rgba(14,165,233,.18))', border: '1px solid rgba(139,92,246,.28)', boxShadow: '0 0 40px rgba(139,92,246,0.15)' }}>
+                 style={{ background: 'linear-gradient(135deg, rgba(6,182,212,.18), rgba(20,184,166,.18))', border: '1px solid rgba(6,182,212,.28)', boxShadow: '0 0 40px rgba(6,182,212,0.15)' }}>
               <Crown className="w-9 h-9 text-violet-400" />
             </div>
             <motion.div className="absolute -top-2 -right-2 w-7 h-7 rounded-full flex items-center justify-center"
@@ -273,7 +273,7 @@ function FreePlanGate() {
           {/* Badge */}
           <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18 }}
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide mb-5"
-            style={{ background: 'rgba(139,92,246,0.08)', border: '1px solid rgba(139,92,246,0.2)', color: '#c4b5fd' }}>
+            style={{ background: 'rgba(6,182,212,0.08)', border: '1px solid rgba(6,182,212,0.2)', color: '#c4b5fd' }}>
             <Crown className="w-3.5 h-3.5" />
             Premium Feature
           </motion.div>
@@ -293,7 +293,7 @@ function FreePlanGate() {
               initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
               transition={{ delay: .3 + i * .1, ease: [0.22,1,0.36,1] }}
               className="relative rounded-3xl p-6 sm:p-8 transition-all duration-300 hover:scale-[1.02] group"
-              style={{ background: 'linear-gradient(145deg, #131f35, #0d1627)', border: `1.5px solid ${p.color}28`, backdropFilter: 'blur(16px)' }}>
+              style={{ background: 'linear-gradient(145deg, #142226, #0d1627)', border: `1.5px solid ${p.color}28`, backdropFilter: 'blur(16px)' }}>
               {/* top accent */}
               <div style={{ position: 'absolute', top: 0, left: '20%', right: '20%', height: '1.5px', background: `linear-gradient(90deg, transparent, ${p.color}60, transparent)`, borderRadius: '9999px' }} />
               <div className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-400"
@@ -328,7 +328,7 @@ function FreePlanGate() {
           className="flex flex-col items-center gap-6">
           <Link to="/pricing"
             className="group inline-flex items-center gap-2.5 px-8 py-4 rounded-xl text-white font-semibold text-sm transition-all duration-300 hover:scale-[1.03] hover:shadow-2xl shadow-lg"
-            style={{ background: 'linear-gradient(135deg, #8b5cf6, #0ea5e9)', boxShadow: '0 8px 32px rgba(139,92,246,.25)' }}>
+            style={{ background: 'linear-gradient(135deg, #06b6d4, #14b8a6)', boxShadow: '0 8px 32px rgba(6,182,212,.25)' }}>
             <Crown className="w-4 h-4" />
             View Plans & Upgrade
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
@@ -452,8 +452,8 @@ Be concise, clear, and empathetic. Always recommend professional consultation.`
         transition={{ delay: 0.15, duration: 0.5 }}
         className="w-full max-w-2xl mb-8"
         style={{
-          background: 'linear-gradient(160deg, #131f35 0%, #0d1525 100%)',
-          border: '1px solid rgba(51,65,85,0.5)',
+          background: 'linear-gradient(160deg, #142226 0%, #0d1525 100%)',
+          border: '1px solid rgba(46,66,69,0.5)',
           borderRadius: '1.5rem',
           padding: '2rem',
           boxShadow: '0 8px 40px rgba(0,0,0,0.3)',
@@ -476,7 +476,7 @@ Be concise, clear, and empathetic. Always recommend professional consultation.`
               className="w-full rounded-2xl px-5 py-4 text-white placeholder:text-slate-500 text-sm outline-none resize-none transition-all duration-300"
               style={{
                 background: 'rgba(10,16,30,0.7)',
-                border: symptoms ? '1px solid rgba(16,185,129,0.45)' : '1px solid rgba(51,65,85,0.5)',
+                border: symptoms ? '1px solid rgba(16,185,129,0.45)' : '1px solid rgba(46,66,69,0.5)',
                 boxShadow: symptoms ? '0 0 0 3px rgba(16,185,129,0.08)' : 'none',
                 lineHeight: '1.6',
               }}
@@ -487,7 +487,7 @@ Be concise, clear, and empathetic. Always recommend professional consultation.`
 
           {/* Age + Duration row */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <Field label="Age" icon={User} iconColor="#38bdf8">
+            <Field label="Age" icon={User} iconColor="#2dd4bf">
               <input
                 type="number"
                 value={age}
@@ -496,22 +496,22 @@ Be concise, clear, and empathetic. Always recommend professional consultation.`
                 className="w-full rounded-2xl px-5 py-3.5 text-white placeholder:text-slate-500 text-sm outline-none transition-all duration-300"
                 style={{
                   background: 'rgba(10,16,30,0.7)',
-                  border: age ? '1px solid rgba(14,165,233,0.45)' : '1px solid rgba(51,65,85,0.5)',
-                  boxShadow: age ? '0 0 0 3px rgba(14,165,233,0.08)' : 'none',
+                  border: age ? '1px solid rgba(20,184,166,0.45)' : '1px solid rgba(46,66,69,0.5)',
+                  boxShadow: age ? '0 0 0 3px rgba(20,184,166,0.08)' : 'none',
                 }}
               />
             </Field>
 
-            <Field label="Duration" icon={Clock} iconColor="#a78bfa">
+            <Field label="Duration" icon={Clock} iconColor="#22d3ee">
               <select
                 value={duration}
                 onChange={e => setDuration(e.target.value)}
                 className="w-full rounded-2xl px-5 py-3.5 text-sm outline-none transition-all duration-300 cursor-pointer"
                 style={{
                   background: 'rgba(10,16,30,0.7)',
-                  border: duration ? '1px solid rgba(139,92,246,0.45)' : '1px solid rgba(51,65,85,0.5)',
-                  color: duration ? '#e2e8f0' : '#64748b',
-                  boxShadow: duration ? '0 0 0 3px rgba(139,92,246,0.08)' : 'none',
+                  border: duration ? '1px solid rgba(6,182,212,0.45)' : '1px solid rgba(46,66,69,0.5)',
+                  color: duration ? '#cbd8d9' : '#587174',
+                  boxShadow: duration ? '0 0 0 3px rgba(6,182,212,0.08)' : 'none',
                 }}
               >
                 <option value="">Select duration</option>
@@ -566,7 +566,7 @@ Be concise, clear, and empathetic. Always recommend professional consultation.`
                         ? 'bg-sky-500/15 border-sky-500/50 text-sky-300 shadow-sky-500/10'
                         : 'border-slate-700/50 text-slate-400 hover:border-sky-500/30 hover:text-sky-400 hover:bg-sky-500/5'
                     }`}
-                    style={isActive ? { boxShadow: '0 0 14px rgba(14,165,233,0.15)' } : {}}
+                    style={isActive ? { boxShadow: '0 0 14px rgba(20,184,166,0.15)' } : {}}
                   >
                     {sys}
                   </motion.button>
@@ -586,8 +586,8 @@ Be concise, clear, and empathetic. Always recommend professional consultation.`
               disabled={!symptoms.trim() || loading}
               className="flex items-center gap-2.5 px-7 py-3.5 rounded-2xl text-white font-semibold text-sm transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
               style={{
-                background: 'linear-gradient(135deg, #0ea5e9, #6366f1)',
-                boxShadow: symptoms.trim() && !loading ? '0 8px 30px rgba(14,165,233,0.35)' : 'none',
+                background: 'linear-gradient(135deg, #14b8a6, #10b981)',
+                boxShadow: symptoms.trim() && !loading ? '0 8px 30px rgba(20,184,166,0.35)' : 'none',
               }}
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
@@ -604,7 +604,7 @@ Be concise, clear, and empathetic. Always recommend professional consultation.`
                   whileTap={{ scale: 0.97 }}
                   onClick={handleReset}
                   className="flex items-center gap-2 px-5 py-3.5 rounded-2xl border text-slate-400 hover:text-white hover:border-slate-500 hover:bg-slate-800/50 text-sm font-medium transition-all duration-200"
-                  style={{ borderColor: 'rgba(51,65,85,0.6)' }}
+                  style={{ borderColor: 'rgba(46,66,69,0.6)' }}
                 >
                   <RotateCcw className="w-4 h-4" />
                   Reset
@@ -643,15 +643,15 @@ Be concise, clear, and empathetic. Always recommend professional consultation.`
             <div
               className="flex flex-col gap-6 p-6 sm:p-10"
               style={{
-                background: 'linear-gradient(160deg, #131f35, #0d1525)',
-                border: '1px solid rgba(51,65,85,0.5)',
+                background: 'linear-gradient(160deg, #142226, #0d1525)',
+                border: '1px solid rgba(46,66,69,0.5)',
                 borderRadius: '1.5rem',
                 boxShadow: '0 8px 40px rgba(0,0,0,0.3)',
               }}
             >
               <UrgencyBadge level={result.urgency} />
 
-              <div className="h-px" style={{ background: 'linear-gradient(90deg,transparent,rgba(51,65,85,0.6),transparent)' }} />
+              <div className="h-px" style={{ background: 'linear-gradient(90deg,transparent,rgba(46,66,69,0.6),transparent)' }} />
 
               <div className="prose prose-invert max-w-none text-slate-200 text-sm leading-relaxed prose-headings:text-white prose-strong:text-white prose-li:text-slate-300">
                 <ReactMarkdown>{result.text}</ReactMarkdown>
@@ -663,7 +663,7 @@ Be concise, clear, and empathetic. Always recommend professional consultation.`
                   whileTap={{ scale: 0.97 }}
                   onClick={handleReset}
                   className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-white transition-all duration-200"
-                  style={{ background: 'rgba(51,65,85,0.3)', border: '1px solid rgba(51,65,85,0.5)' }}
+                  style={{ background: 'rgba(46,66,69,0.3)', border: '1px solid rgba(46,66,69,0.5)' }}
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   New analysis

@@ -115,12 +115,12 @@ export default function Login() {
   return (
     <div
       className="min-h-screen w-full flex items-center justify-center px-4 relative overflow-hidden"
-      style={{ background: 'radial-gradient(ellipse at 50% -10%, rgba(14,165,233,0.15) 0%, #0f172a 55%)', paddingTop: '3rem', paddingBottom: '3rem' }}
+      style={{ background: 'radial-gradient(ellipse at 50% -10%, rgba(20,184,166,0.15) 0%, #111c1f 55%)', paddingTop: '3rem', paddingBottom: '3rem' }}
     >
       {/* Ambient blobs */}
-      <div style={{ position: 'fixed', top: '-12rem', left: '-12rem', width: '36rem', height: '36rem', borderRadius: '9999px', background: 'radial-gradient(circle, rgba(99,102,241,0.1) 0%, transparent 70%)', pointerEvents: 'none', zIndex: 0 }} />
+      <div style={{ position: 'fixed', top: '-12rem', left: '-12rem', width: '36rem', height: '36rem', borderRadius: '9999px', background: 'radial-gradient(circle, rgba(16,185,129,0.1) 0%, transparent 70%)', pointerEvents: 'none', zIndex: 0 }} />
       <div style={{ position: 'fixed', bottom: '-12rem', right: '-12rem', width: '36rem', height: '36rem', borderRadius: '9999px', background: 'radial-gradient(circle, rgba(16,185,129,0.07) 0%, transparent 70%)', pointerEvents: 'none', zIndex: 0 }} />
-      <div style={{ position: 'fixed', top: '40%', left: '60%', width: '20rem', height: '20rem', borderRadius: '9999px', background: 'radial-gradient(circle, rgba(14,165,233,0.05) 0%, transparent 70%)', pointerEvents: 'none', zIndex: 0 }} />
+      <div style={{ position: 'fixed', top: '40%', left: '60%', width: '20rem', height: '20rem', borderRadius: '9999px', background: 'radial-gradient(circle, rgba(20,184,166,0.05) 0%, transparent 70%)', pointerEvents: 'none', zIndex: 0 }} />
 
       <motion.div
         initial={{ opacity: 0, y: 32, scale: 0.97 }}
@@ -162,7 +162,7 @@ export default function Login() {
             whileHover={{ scale: 1.08, rotate: 3 }}
             transition={{ type: 'spring', stiffness: 300 }}
             className="w-16 h-16 rounded-2xl flex items-center justify-center"
-            style={{ background: 'linear-gradient(135deg, #0ea5e9, #6366f1)', boxShadow: '0 0 40px rgba(14,165,233,0.45)', marginBottom: '1.25rem' }}
+            style={{ background: 'linear-gradient(135deg, #14b8a6, #10b981)', boxShadow: '0 0 40px rgba(20,184,166,0.45)', marginBottom: '1.25rem' }}
           >
             <Brain className="w-8 h-8 text-white" />
           </motion.div>
@@ -177,16 +177,16 @@ export default function Login() {
           transition={{ delay: 0.2, duration: 0.45 }}
           className="rounded-3xl"
           style={{
-            background: 'linear-gradient(160deg, #131f35 0%, #0f172a 100%)',
-            border: '1px solid rgba(51,65,85,0.6)',
-            boxShadow: '0 32px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(14,165,233,0.04)',
+            background: 'linear-gradient(160deg, #142226 0%, #111c1f 100%)',
+            border: '1px solid rgba(46,66,69,0.6)',
+            boxShadow: '0 32px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(20,184,166,0.04)',
             padding: '2.25rem',
           }}
         >
           {/* Mode tabs */}
           <div
             className="flex rounded-2xl p-1"
-            style={{ background: 'rgba(15,23,42,0.8)', border: '1px solid rgba(51,65,85,0.5)', marginBottom: '1.75rem' }}
+            style={{ background: 'rgba(17,28,31,0.8)', border: '1px solid rgba(46,66,69,0.5)', marginBottom: '1.75rem' }}
           >
             {(['login', 'signup'] as Mode[]).map((m) => (
               <motion.button
@@ -196,8 +196,8 @@ export default function Login() {
                 className="flex-1 py-3 rounded-xl text-sm font-semibold transition-all duration-250 relative"
                 style={
                   mode === m
-                    ? { background: 'linear-gradient(135deg, #0ea5e9, #6366f1)', color: '#fff', boxShadow: '0 4px 18px rgba(14,165,233,0.35)' }
-                    : { color: '#64748b' }
+                    ? { background: 'linear-gradient(135deg, #14b8a6, #10b981)', color: '#fff', boxShadow: '0 4px 18px rgba(20,184,166,0.35)' }
+                    : { color: '#587174' }
                 }
               >
                 {m === 'login' ? 'Sign In' : 'Sign Up'}
@@ -215,7 +215,7 @@ export default function Login() {
             style={{
               background: 'rgba(255,255,255,0.05)',
               border: '1px solid rgba(255,255,255,0.12)',
-              color: '#e2e8f0',
+              color: '#cbd8d9',
               transition: 'box-shadow 0.2s',
               boxShadow: '0 2px 12px rgba(0,0,0,0.2)',
               marginBottom: '1.75rem',
@@ -238,9 +238,9 @@ export default function Login() {
 
           {/* Divider */}
           <div className="flex items-center gap-3" style={{ marginBottom: '1.75rem' }}>
-            <div className="flex-1 h-px" style={{ background: 'rgba(51,65,85,0.6)' }} />
+            <div className="flex-1 h-px" style={{ background: 'rgba(46,66,69,0.6)' }} />
             <span className="text-xs text-slate-500 font-medium">or with email</span>
-            <div className="flex-1 h-px" style={{ background: 'rgba(51,65,85,0.6)' }} />
+            <div className="flex-1 h-px" style={{ background: 'rgba(46,66,69,0.6)' }} />
           </div>
 
           {/* Animated form fields */}
@@ -274,10 +274,10 @@ export default function Login() {
                         className="w-full rounded-2xl text-sm text-white outline-none transition-all duration-200"
                         style={{
                           padding: '0.875rem 1rem 0.875rem 2.75rem',
-                          background: 'rgba(15,23,42,0.8)',
-                          border: name ? '1px solid rgba(14,165,233,0.5)' : '1px solid rgba(51,65,85,0.5)',
-                          boxShadow: name ? '0 0 0 3px rgba(14,165,233,0.08)' : 'none',
-                          color: '#f1f5f9',
+                          background: 'rgba(17,28,31,0.8)',
+                          border: name ? '1px solid rgba(20,184,166,0.5)' : '1px solid rgba(46,66,69,0.5)',
+                          boxShadow: name ? '0 0 0 3px rgba(20,184,166,0.08)' : 'none',
+                          color: '#e6eeee',
                         }}
                       />
                     </motion.div>
@@ -296,10 +296,10 @@ export default function Login() {
                     className="w-full rounded-2xl text-sm text-white outline-none transition-all duration-200"
                     style={{
                       padding: '0.875rem 1rem 0.875rem 2.75rem',
-                      background: 'rgba(15,23,42,0.8)',
-                      border: email ? '1px solid rgba(14,165,233,0.5)' : '1px solid rgba(51,65,85,0.5)',
-                      boxShadow: email ? '0 0 0 3px rgba(14,165,233,0.08)' : 'none',
-                      color: '#f1f5f9',
+                      background: 'rgba(17,28,31,0.8)',
+                      border: email ? '1px solid rgba(20,184,166,0.5)' : '1px solid rgba(46,66,69,0.5)',
+                      boxShadow: email ? '0 0 0 3px rgba(20,184,166,0.08)' : 'none',
+                      color: '#e6eeee',
                     }}
                   />
                 </motion.div>
@@ -316,10 +316,10 @@ export default function Login() {
                     className="w-full rounded-2xl text-sm text-white outline-none transition-all duration-200"
                     style={{
                       padding: '0.875rem 3rem 0.875rem 2.75rem',
-                      background: 'rgba(15,23,42,0.8)',
-                      border: password ? '1px solid rgba(14,165,233,0.5)' : '1px solid rgba(51,65,85,0.5)',
-                      boxShadow: password ? '0 0 0 3px rgba(14,165,233,0.08)' : 'none',
-                      color: '#f1f5f9',
+                      background: 'rgba(17,28,31,0.8)',
+                      border: password ? '1px solid rgba(20,184,166,0.5)' : '1px solid rgba(46,66,69,0.5)',
+                      boxShadow: password ? '0 0 0 3px rgba(20,184,166,0.08)' : 'none',
+                      color: '#e6eeee',
                     }}
                   />
                   <button
@@ -362,12 +362,12 @@ export default function Login() {
                     whileTap={{ scale: 0.98 }}
                     className="w-full flex items-center justify-center gap-2.5 py-4 rounded-2xl text-white font-semibold text-sm disabled:opacity-50 disabled:cursor-not-allowed"
                     style={{
-                      background: 'linear-gradient(135deg, #0ea5e9, #6366f1)',
-                      boxShadow: '0 8px 32px rgba(14,165,233,0.35)',
+                      background: 'linear-gradient(135deg, #14b8a6, #10b981)',
+                      boxShadow: '0 8px 32px rgba(20,184,166,0.35)',
                       transition: 'box-shadow 0.2s',
                     }}
-                    onMouseEnter={e => (e.currentTarget.style.boxShadow = '0 12px 40px rgba(14,165,233,0.5)')}
-                    onMouseLeave={e => (e.currentTarget.style.boxShadow = '0 8px 32px rgba(14,165,233,0.35)')}
+                    onMouseEnter={e => (e.currentTarget.style.boxShadow = '0 12px 40px rgba(20,184,166,0.5)')}
+                    onMouseLeave={e => (e.currentTarget.style.boxShadow = '0 8px 32px rgba(20,184,166,0.35)')}
                   >
                     {loading
                       ? <Loader2 className="w-4 h-4 animate-spin" />

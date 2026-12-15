@@ -41,7 +41,7 @@ interface PlanDef {
 const PLANS: PlanDef[] = [
   {
     id: 'free', name: 'Free', icon: Zap,
-    accent: '#64748b', glow: 'rgba(100,116,139,0.18)',
+    accent: '#587174', glow: 'rgba(100,116,139,0.18)',
     monthly: 0, yearly: 0,
     description: 'Get started at no cost',
     cta: 'Start for Free',
@@ -54,7 +54,7 @@ const PLANS: PlanDef[] = [
   },
   {
     id: 'standard', name: 'Standard', icon: Shield,
-    accent: '#0ea5e9', glow: 'rgba(14,165,233,0.22)',
+    accent: '#14b8a6', glow: 'rgba(20,184,166,0.22)',
     monthly: 9, yearly: 7,
     description: 'Best for regular health tracking',
     cta: 'Start Standard',
@@ -97,8 +97,8 @@ export default function Pricing() {
 
       {/* ── Background decoration ── */}
       <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 0, overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', top: '-20%', left: '50%', transform: 'translateX(-50%)', width: '900px', height: '600px', background: 'radial-gradient(ellipse, rgba(14,165,233,0.07) 0%, transparent 65%)', borderRadius: '50%' }} />
-        <div style={{ position: 'absolute', bottom: '-10%', left: '-10%', width: '500px', height: '500px', background: 'radial-gradient(circle, rgba(99,102,241,0.06) 0%, transparent 70%)', borderRadius: '50%' }} />
+        <div style={{ position: 'absolute', top: '-20%', left: '50%', transform: 'translateX(-50%)', width: '900px', height: '600px', background: 'radial-gradient(ellipse, rgba(20,184,166,0.07) 0%, transparent 65%)', borderRadius: '50%' }} />
+        <div style={{ position: 'absolute', bottom: '-10%', left: '-10%', width: '500px', height: '500px', background: 'radial-gradient(circle, rgba(16,185,129,0.06) 0%, transparent 70%)', borderRadius: '50%' }} />
         <div style={{ position: 'absolute', bottom: '10%', right: '-5%', width: '400px', height: '400px', background: 'radial-gradient(circle, rgba(245,158,11,0.05) 0%, transparent 70%)', borderRadius: '50%' }} />
       </div>      <div className="relative z-10 px-4 sm:px-6 lg:px-8" style={{ maxWidth: '1080px', margin: '0 auto', paddingTop: '3rem', paddingBottom: '5rem' }}>
 
@@ -115,9 +115,9 @@ export default function Pricing() {
             transition={{ delay: 0.1, duration: 0.4 }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold"
             style={{
-              background: 'rgba(14,165,233,0.08)',
-              border: '1px solid rgba(14,165,233,0.2)',
-              color: '#38bdf8',
+              background: 'rgba(20,184,166,0.08)',
+              border: '1px solid rgba(20,184,166,0.2)',
+              color: '#2dd4bf',
               marginBottom: '1.5rem',
             }}
           >
@@ -127,17 +127,17 @@ export default function Pricing() {
 
           <h1 className="text-white font-bold" style={{ fontSize: 'clamp(2.2rem, 5vw, 3.5rem)', lineHeight: 1.15, marginBottom: '1.25rem' }}>
             Plans that grow{' '}
-            <span style={{ background: 'linear-gradient(135deg, #38bdf8, #818cf8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+            <span style={{ background: 'linear-gradient(135deg, #2dd4bf, #34d399)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
               with you
             </span>
           </h1>
-          <p style={{ color: '#94a3b8', fontSize: '1.1rem', maxWidth: '480px', margin: '0 auto 2.5rem', lineHeight: 1.7 }}>
+          <p style={{ color: '#7a9396', fontSize: '1.1rem', maxWidth: '480px', margin: '0 auto 2.5rem', lineHeight: 1.7 }}>
             Start free, upgrade when ready. No hidden fees, cancel anytime.
           </p>
 
           {/* ── Billing toggle ── */}
           <div className="inline-flex items-center rounded-2xl p-1"
-               style={{ background: 'rgba(15,23,42,0.8)', border: '1px solid rgba(51,65,85,0.5)', gap: 0 }}>
+               style={{ background: 'rgba(17,28,31,0.8)', border: '1px solid rgba(46,66,69,0.5)', gap: 0 }}>
             {(['monthly', 'yearly'] as Billing[]).map((b) => (
               <button
                 key={b}
@@ -146,9 +146,9 @@ export default function Pricing() {
                   position: 'relative', padding: '0.6rem 1.4rem',
                   borderRadius: '0.875rem', fontSize: '0.875rem', fontWeight: 600,
                   transition: 'all 0.2s', cursor: 'pointer', border: 'none',
-                  background: billing === b ? 'linear-gradient(135deg, #0ea5e9, #6366f1)' : 'transparent',
-                  color: billing === b ? '#fff' : '#64748b',
-                  boxShadow: billing === b ? '0 4px 16px rgba(14,165,233,0.3)' : 'none',
+                  background: billing === b ? 'linear-gradient(135deg, #14b8a6, #10b981)' : 'transparent',
+                  color: billing === b ? '#fff' : '#587174',
+                  boxShadow: billing === b ? '0 4px 16px rgba(20,184,166,0.3)' : 'none',
                 }}
               >
                 {b === 'monthly' ? 'Monthly' : 'Yearly'}
@@ -190,10 +190,10 @@ export default function Pricing() {
                     ? 'linear-gradient(160deg, #0d1f38 0%, #0b1525 100%)'
                     : 'linear-gradient(160deg, #111d2e 0%, #0b1221 100%)',
                   border: plan.highlight
-                    ? `1px solid rgba(14,165,233,0.35)`
-                    : `1px solid rgba(51,65,85,0.35)`,
+                    ? `1px solid rgba(20,184,166,0.35)`
+                    : `1px solid rgba(46,66,69,0.35)`,
                   boxShadow: plan.highlight
-                    ? '0 0 60px rgba(14,165,233,0.12), 0 20px 60px rgba(0,0,0,0.4)'
+                    ? '0 0 60px rgba(20,184,166,0.12), 0 20px 60px rgba(0,0,0,0.4)'
                     : '0 8px 40px rgba(0,0,0,0.3)',
                 }}
               >
@@ -203,7 +203,7 @@ export default function Pricing() {
                   background: plan.id === 'free'
                     ? 'rgba(100,116,139,0.4)'
                     : plan.id === 'standard'
-                    ? 'linear-gradient(90deg, #0ea5e9, #6366f1)'
+                    ? 'linear-gradient(90deg, #14b8a6, #10b981)'
                     : 'linear-gradient(90deg, #f59e0b, #ef4444)',
                 }} />                <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', flex: 1 }}>
                   {/* Badge row — always reserve space so cards align */}
@@ -212,9 +212,9 @@ export default function Pricing() {
                       <span style={{
                         fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.05em',
                         textTransform: 'uppercase', padding: '4px 10px', borderRadius: '999px',
-                        background: plan.id === 'standard' ? 'rgba(14,165,233,0.12)' : 'rgba(245,158,11,0.12)',
-                        border: `1px solid ${plan.id === 'standard' ? 'rgba(14,165,233,0.35)' : 'rgba(245,158,11,0.35)'}`,
-                        color: plan.id === 'standard' ? '#38bdf8' : '#fbbf24',
+                        background: plan.id === 'standard' ? 'rgba(20,184,166,0.12)' : 'rgba(245,158,11,0.12)',
+                        border: `1px solid ${plan.id === 'standard' ? 'rgba(20,184,166,0.35)' : 'rgba(245,158,11,0.35)'}`,
+                        color: plan.id === 'standard' ? '#2dd4bf' : '#fbbf24',
                       }}>
                         {plan.badge}
                       </span>
@@ -233,8 +233,8 @@ export default function Pricing() {
                       <Icon style={{ width: '1.2rem', height: '1.2rem', color: plan.accent }} />
                     </div>
                     <div>
-                      <p style={{ fontSize: '1.2rem', fontWeight: 700, color: '#f1f5f9', lineHeight: 1.2 }}>{plan.name}</p>
-                      <p style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '2px' }}>{plan.description}</p>
+                      <p style={{ fontSize: '1.2rem', fontWeight: 700, color: '#e6eeee', lineHeight: 1.2 }}>{plan.name}</p>
+                      <p style={{ fontSize: '0.75rem', color: '#587174', marginTop: '2px' }}>{plan.description}</p>
                     </div>
                   </div>
 
@@ -253,7 +253,7 @@ export default function Pricing() {
                           ${price}
                         </motion.span>
                       </AnimatePresence>
-                      <span style={{ fontSize: '0.85rem', color: '#64748b', marginBottom: '6px' }}>
+                      <span style={{ fontSize: '0.85rem', color: '#587174', marginBottom: '6px' }}>
                         {plan.monthly === 0 ? '/ forever' : '/ month'}
                       </span>
                     </div>
@@ -267,7 +267,7 @@ export default function Pricing() {
                       </motion.p>
                     )}
                     {billing === 'yearly' && plan.monthly > 0 && (
-                      <p style={{ fontSize: '0.72rem', color: '#475569', marginTop: '2px', textDecoration: 'line-through' }}>
+                      <p style={{ fontSize: '0.72rem', color: '#435a5d', marginTop: '2px', textDecoration: 'line-through' }}>
                         ${plan.monthly}/mo billed monthly
                       </p>
                     )}
@@ -288,10 +288,10 @@ export default function Pricing() {
                       fontSize: '0.875rem', fontWeight: 600, marginBottom: '1.75rem',
                       textDecoration: 'none', transition: 'all 0.2s', border: 'none', cursor: 'pointer',
                       ...(plan.id === 'standard'
-                        ? { background: 'linear-gradient(135deg, #0ea5e9, #6366f1)', color: '#fff', boxShadow: '0 8px 24px rgba(14,165,233,0.35)' }
+                        ? { background: 'linear-gradient(135deg, #14b8a6, #10b981)', color: '#fff', boxShadow: '0 8px 24px rgba(20,184,166,0.35)' }
                         : plan.id === 'premium'
                         ? { background: 'linear-gradient(135deg, #f59e0b, #ef4444)', color: '#fff', boxShadow: '0 8px 24px rgba(245,158,11,0.3)' }
-                        : { background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: '#cbd5e1' }
+                        : { background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: '#a3b6b8' }
                       ),
                     }}
                     onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.02)'; e.currentTarget.style.filter = 'brightness(1.1)' }}
@@ -302,7 +302,7 @@ export default function Pricing() {
                   </button>
 
                   {/* Divider */}
-                  <div style={{ height: '1px', background: 'rgba(51,65,85,0.4)', marginBottom: '1.5rem' }} />                  {/* Features */}
+                  <div style={{ height: '1px', background: 'rgba(46,66,69,0.4)', marginBottom: '1.5rem' }} />                  {/* Features */}
                   <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem', marginTop: 'auto' }}>
                     {FEATURES.map(({ label }, fi) => {
                       const val = plan.values[fi]
@@ -311,17 +311,17 @@ export default function Pricing() {
                           <span style={{
                             width: '1.375rem', height: '1.375rem', borderRadius: '50%', flexShrink: 0,
                             display: 'flex', alignItems: 'center', justifyContent: 'center',
-                            background: val ? plan.glow : 'rgba(51,65,85,0.2)',
-                            border: `1px solid ${val ? plan.accent + '55' : 'rgba(51,65,85,0.3)'}`,
+                            background: val ? plan.glow : 'rgba(46,66,69,0.2)',
+                            border: `1px solid ${val ? plan.accent + '55' : 'rgba(46,66,69,0.3)'}`,
                           }}>
                             {val
                               ? <Check style={{ width: '0.7rem', height: '0.7rem', color: plan.accent }} />
-                              : <Minus style={{ width: '0.7rem', height: '0.7rem', color: '#334155' }} />
+                              : <Minus style={{ width: '0.7rem', height: '0.7rem', color: '#2e4245' }} />
                             }
                           </span>
                           <span style={{
                             fontSize: '0.83rem',
-                            color: val ? '#cbd5e1' : '#334155',
+                            color: val ? '#a3b6b8' : '#2e4245',
                           }}>
                             {typeof val === 'string'
                               ? <><span style={{ color: plan.accent, fontWeight: 600 }}>{val}</span> {label}</>
@@ -349,13 +349,13 @@ export default function Pricing() {
           {STATS.map(({ icon: Icon, value, label }) => (            <div key={label} style={{
               display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.4rem',
               padding: '1.25rem 0.75rem', borderRadius: '1.25rem', textAlign: 'center',
-              background: 'rgba(15,23,42,0.5)', border: '1px solid rgba(51,65,85,0.3)',
+              background: 'rgba(17,28,31,0.5)', border: '1px solid rgba(46,66,69,0.3)',
             }}>
-              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.625rem', background: 'rgba(14,165,233,0.1)', border: '1px solid rgba(14,165,233,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Icon style={{ width: '1rem', height: '1rem', color: '#38bdf8' }} />
+              <div style={{ width: '2.25rem', height: '2.25rem', borderRadius: '0.625rem', background: 'rgba(20,184,166,0.1)', border: '1px solid rgba(20,184,166,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Icon style={{ width: '1rem', height: '1rem', color: '#2dd4bf' }} />
               </div>
               <p style={{ fontSize: 'clamp(1.2rem, 3vw, 1.6rem)', fontWeight: 800, color: '#f8fafc', lineHeight: 1 }}>{value}</p>
-              <p style={{ fontSize: '0.75rem', color: '#64748b' }}>{label}</p>
+              <p style={{ fontSize: '0.75rem', color: '#587174' }}>{label}</p>
             </div>
           ))}
         </motion.div>
@@ -367,7 +367,7 @@ export default function Pricing() {
           transition={{ delay: 0.65, duration: 0.5 }}
           style={{ marginBottom: '5rem' }}
         >
-          <h2 style={{ fontSize: 'clamp(1.25rem, 4vw, 1.6rem)', fontWeight: 700, color: '#f1f5f9', textAlign: 'center', marginBottom: '2rem' }}>
+          <h2 style={{ fontSize: 'clamp(1.25rem, 4vw, 1.6rem)', fontWeight: 700, color: '#e6eeee', textAlign: 'center', marginBottom: '2rem' }}>
             Frequently Asked Questions
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
@@ -386,11 +386,11 @@ export default function Pricing() {
                 transition={{ delay: 0.65 + i * 0.06, duration: 0.4 }}
                 style={{
                   padding: '1.5rem', borderRadius: '1.125rem',
-                  background: 'rgba(15,23,42,0.5)', border: '1px solid rgba(51,65,85,0.3)',
+                  background: 'rgba(17,28,31,0.5)', border: '1px solid rgba(46,66,69,0.3)',
                 }}
               >
-                <p style={{ fontSize: '0.9rem', fontWeight: 600, color: '#e2e8f0', marginBottom: '0.6rem' }}>{q}</p>
-                <p style={{ fontSize: '0.83rem', color: '#64748b', lineHeight: 1.65 }}>{a}</p>
+                <p style={{ fontSize: '0.9rem', fontWeight: 600, color: '#cbd8d9', marginBottom: '0.6rem' }}>{q}</p>
+                <p style={{ fontSize: '0.83rem', color: '#587174', lineHeight: 1.65 }}>{a}</p>
               </motion.div>
             ))}
           </div>
@@ -403,36 +403,36 @@ export default function Pricing() {
           transition={{ delay: 0.75, duration: 0.5 }}          style={{
             textAlign: 'center', borderRadius: '1.5rem', padding: 'clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 2rem)',
             position: 'relative', overflow: 'hidden',
-            background: 'linear-gradient(135deg, rgba(14,165,233,0.08) 0%, rgba(99,102,241,0.08) 100%)',
-            border: '1px solid rgba(14,165,233,0.18)',
+            background: 'linear-gradient(135deg, rgba(20,184,166,0.08) 0%, rgba(16,185,129,0.08) 100%)',
+            border: '1px solid rgba(20,184,166,0.18)',
           }}
         >
-          <div style={{ position: 'absolute', top: '-5rem', right: '-5rem', width: '20rem', height: '20rem', borderRadius: '50%', background: 'radial-gradient(circle, rgba(14,165,233,0.08) 0%, transparent 70%)', pointerEvents: 'none' }} />
-          <div style={{ position: 'absolute', bottom: '-5rem', left: '-5rem', width: '20rem', height: '20rem', borderRadius: '50%', background: 'radial-gradient(circle, rgba(99,102,241,0.06) 0%, transparent 70%)', pointerEvents: 'none' }} />
+          <div style={{ position: 'absolute', top: '-5rem', right: '-5rem', width: '20rem', height: '20rem', borderRadius: '50%', background: 'radial-gradient(circle, rgba(20,184,166,0.08) 0%, transparent 70%)', pointerEvents: 'none' }} />
+          <div style={{ position: 'absolute', bottom: '-5rem', left: '-5rem', width: '20rem', height: '20rem', borderRadius: '50%', background: 'radial-gradient(circle, rgba(16,185,129,0.06) 0%, transparent 70%)', pointerEvents: 'none' }} />
 
           <div style={{ position: 'relative', zIndex: 1 }}>
-            <div style={{ width: '3.5rem', height: '3.5rem', borderRadius: '1rem', background: 'linear-gradient(135deg, #0ea5e9, #6366f1)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem', boxShadow: '0 0 32px rgba(14,165,233,0.4)' }}>
+            <div style={{ width: '3.5rem', height: '3.5rem', borderRadius: '1rem', background: 'linear-gradient(135deg, #14b8a6, #10b981)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem', boxShadow: '0 0 32px rgba(20,184,166,0.4)' }}>
               <Brain style={{ width: '1.5rem', height: '1.5rem', color: '#fff' }} />
             </div>
             <h2 style={{ fontSize: 'clamp(1.3rem, 4vw, 1.9rem)', fontWeight: 700, color: '#f8fafc', marginBottom: '0.875rem' }}>
               Ready to take control of your health?
             </h2>
-            <p style={{ color: '#64748b', marginBottom: '2.5rem', maxWidth: '420px', margin: '0 auto 2.5rem', lineHeight: 1.65 }}>
+            <p style={{ color: '#587174', marginBottom: '2.5rem', maxWidth: '420px', margin: '0 auto 2.5rem', lineHeight: 1.65 }}>
               Join 50,000+ users who trust MediMind AI for smarter health decisions every day.
             </p>            <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
               <button
                 onClick={() => navigate(user ? '/' : '/login')}
                 className="w-full sm:w-auto"
-                style={{ padding: '0.9rem 2rem', borderRadius: '0.875rem', fontWeight: 600, fontSize: '0.9rem', color: '#fff', border: 'none', cursor: 'pointer', background: 'linear-gradient(135deg, #0ea5e9, #6366f1)', boxShadow: '0 8px 28px rgba(14,165,233,0.35)', transition: 'all 0.2s' }}
+                style={{ padding: '0.9rem 2rem', borderRadius: '0.875rem', fontWeight: 600, fontSize: '0.9rem', color: '#fff', border: 'none', cursor: 'pointer', background: 'linear-gradient(135deg, #14b8a6, #10b981)', boxShadow: '0 8px 28px rgba(20,184,166,0.35)', transition: 'all 0.2s' }}
                 onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.03)'; e.currentTarget.style.filter = 'brightness(1.1)' }}
                 onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)';    e.currentTarget.style.filter = 'brightness(1)' }}
               >
                 Get Started Free
               </button>              <Link to="/"
                 className="w-full sm:w-auto text-center"
-                style={{ padding: '0.9rem 2rem', borderRadius: '0.875rem', fontWeight: 600, fontSize: '0.9rem', color: '#94a3b8', textDecoration: 'none', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', transition: 'all 0.2s', display: 'inline-block' }}
-                onMouseEnter={e => { e.currentTarget.style.color = '#f1f5f9'; e.currentTarget.style.transform = 'scale(1.02)' }}
-                onMouseLeave={e => { e.currentTarget.style.color = '#94a3b8'; e.currentTarget.style.transform = 'scale(1)' }}
+                style={{ padding: '0.9rem 2rem', borderRadius: '0.875rem', fontWeight: 600, fontSize: '0.9rem', color: '#7a9396', textDecoration: 'none', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', transition: 'all 0.2s', display: 'inline-block' }}
+                onMouseEnter={e => { e.currentTarget.style.color = '#e6eeee'; e.currentTarget.style.transform = 'scale(1.02)' }}
+                onMouseLeave={e => { e.currentTarget.style.color = '#7a9396'; e.currentTarget.style.transform = 'scale(1)' }}
               >
                 Explore Dashboard
               </Link>

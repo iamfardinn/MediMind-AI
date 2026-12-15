@@ -87,9 +87,9 @@ export default function Navbar() {
             backdropFilter: 'blur(24px) saturate(1.8)',
             WebkitBackdropFilter: 'blur(24px) saturate(1.8)',
             borderRadius: '1.25rem',
-            border: `1px solid ${scrolled ? 'rgba(148,163,184,0.12)' : 'rgba(148,163,184,0.06)'}`,
+            border: `1px solid ${scrolled ? 'rgba(122,147,150,0.12)' : 'rgba(122,147,150,0.06)'}`,
             boxShadow: scrolled
-              ? '0 8px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(14,165,233,0.04)'
+              ? '0 8px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(20,184,166,0.04)'
               : '0 4px 24px rgba(0,0,0,0.2)',
             padding: scrolled ? '0.5rem 1.25rem' : '0.65rem 1.5rem',
             transition: 'all 0.5s cubic-bezier(0.22, 1, 0.36, 1)',
@@ -101,7 +101,7 @@ export default function Navbar() {
                 whileHover={{ rotate: 180 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 className="w-8 h-8 rounded-xl flex items-center justify-center"
-                style={{ background: 'linear-gradient(135deg, #0ea5e9, #6366f1)' }}
+                style={{ background: 'linear-gradient(135deg, #14b8a6, #10b981)' }}
               >
                 <Brain className="w-4 h-4 text-white" />
               </motion.div>
@@ -116,7 +116,7 @@ export default function Navbar() {
                   <Link key={path} to={path} className="relative group">
                     <motion.div
                       className="relative px-4 py-2 rounded-xl text-sm font-medium transition-colors duration-300"
-                      style={{ color: active ? '#fff' : '#94a3b8' }}
+                      style={{ color: active ? '#fff' : '#7a9396' }}
                       whileHover={{ color: '#fff' }}
                     >
                       {label}
@@ -129,7 +129,7 @@ export default function Navbar() {
                           left: '50%',
                           height: '2px',
                           borderRadius: '1px',
-                          background: 'linear-gradient(90deg, #0ea5e9, #6366f1)',
+                          background: 'linear-gradient(90deg, #14b8a6, #10b981)',
                         }}
                         initial={false}
                         animate={{
@@ -153,7 +153,7 @@ export default function Navbar() {
                             position: 'absolute',
                             inset: 0,
                             borderRadius: '0.75rem',
-                            background: 'rgba(14,165,233,0.08)',
+                            background: 'rgba(20,184,166,0.08)',
                             zIndex: -1,
                           }}
                           transition={{ type: 'spring', stiffness: 400, damping: 30 }}
@@ -167,7 +167,7 @@ export default function Navbar() {
                 <Link to="/my-dashboard" className="relative group">
                   <motion.div
                     className="relative flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium transition-colors duration-300"
-                    style={{ color: location.pathname === '/my-dashboard' ? '#fff' : '#94a3b8' }}
+                    style={{ color: location.pathname === '/my-dashboard' ? '#fff' : '#7a9396' }}
                     whileHover={{ color: '#fff' }}
                   >
                     <LayoutGrid className="w-3.5 h-3.5" />
@@ -175,7 +175,7 @@ export default function Navbar() {
                     <motion.div
                       style={{
                         position: 'absolute', bottom: '2px', left: '50%', height: '2px', borderRadius: '1px',
-                        background: 'linear-gradient(90deg, #0ea5e9, #6366f1)',
+                        background: 'linear-gradient(90deg, #14b8a6, #10b981)',
                       }}
                       initial={false}
                       animate={{
@@ -189,7 +189,7 @@ export default function Navbar() {
                     {location.pathname === '/my-dashboard' && (
                       <motion.div
                         layoutId="nav-active-bg"
-                        style={{ position: 'absolute', inset: 0, borderRadius: '0.75rem', background: 'rgba(14,165,233,0.08)', zIndex: -1 }}
+                        style={{ position: 'absolute', inset: 0, borderRadius: '0.75rem', background: 'rgba(20,184,166,0.08)', zIndex: -1 }}
                         transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                       />
                     )}
@@ -207,8 +207,8 @@ export default function Navbar() {
                     whileTap={{ scale: 0.97 }}
                     className="px-5 py-2 rounded-xl text-sm font-semibold text-white"
                     style={{
-                      background: 'linear-gradient(135deg, #0ea5e9, #6366f1)',
-                      boxShadow: '0 4px 20px rgba(14,165,233,0.3)',
+                      background: 'linear-gradient(135deg, #14b8a6, #10b981)',
+                      boxShadow: '0 4px 20px rgba(20,184,166,0.3)',
                     }}
                   >
                     Get Started
@@ -222,8 +222,8 @@ export default function Navbar() {
                     onClick={() => setDropOpen(!dropOpen)}
                     className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl transition-all duration-300"
                     style={{
-                      background: dropOpen ? 'rgba(14,165,233,0.08)' : 'transparent',
-                      border: `1px solid ${dropOpen ? 'rgba(14,165,233,0.2)' : 'transparent'}`,
+                      background: dropOpen ? 'rgba(20,184,166,0.08)' : 'transparent',
+                      border: `1px solid ${dropOpen ? 'rgba(20,184,166,0.2)' : 'transparent'}`,
                     }}
                   >
                     <div className="relative shrink-0">
@@ -231,12 +231,12 @@ export default function Navbar() {
                         <img
                           src={user.photoURL} alt="avatar" referrerPolicy="no-referrer"
                           className="w-8 h-8 rounded-full object-cover"
-                          style={{ boxShadow: '0 0 0 2px rgba(14,165,233,0.4), 0 0 12px rgba(14,165,233,0.15)' }}
+                          style={{ boxShadow: '0 0 0 2px rgba(20,184,166,0.4), 0 0 12px rgba(20,184,166,0.15)' }}
                         />
                       ) : (
                         <div
                           className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white"
-                          style={{ background: 'linear-gradient(135deg, #0ea5e9, #6366f1)', boxShadow: '0 0 0 2px rgba(14,165,233,0.4)' }}
+                          style={{ background: 'linear-gradient(135deg, #14b8a6, #10b981)', boxShadow: '0 0 0 2px rgba(20,184,166,0.4)' }}
                         >
                           {initials}
                         </div>
@@ -254,8 +254,8 @@ export default function Navbar() {
                         background: plan.planId === 'premium'
                           ? 'linear-gradient(135deg, #f59e0b, #ef4444)'
                           : plan.planId === 'standard'
-                          ? 'linear-gradient(135deg, #6366f1, #8b5cf6)'
-                          : 'rgba(51,65,85,0.6)',
+                          ? 'linear-gradient(135deg, #10b981, #06b6d4)'
+                          : 'rgba(46,66,69,0.6)',
                         color: '#fff',
                       }}
                     >
@@ -275,21 +275,21 @@ export default function Navbar() {
                           width: '280px',
                           background: 'rgba(8,12,24,0.95)',
                           backdropFilter: 'blur(24px)',
-                          border: '1px solid rgba(51,65,85,0.5)',
-                          boxShadow: '0 24px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(14,165,233,0.03)',
+                          border: '1px solid rgba(46,66,69,0.5)',
+                          boxShadow: '0 24px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(20,184,166,0.03)',
                         }}
                       >
                         {/* Profile header */}
-                        <div className="px-5 pt-5 pb-4 flex items-center gap-4" style={{ borderBottom: '1px solid rgba(51,65,85,0.4)' }}>
+                        <div className="px-5 pt-5 pb-4 flex items-center gap-4" style={{ borderBottom: '1px solid rgba(46,66,69,0.4)' }}>
                           <div className="relative shrink-0">
                             {user.photoURL ? (
                               <img src={user.photoURL} alt="avatar" referrerPolicy="no-referrer"
                                 className="w-12 h-12 rounded-full object-cover"
-                                style={{ boxShadow: '0 0 0 2px rgba(14,165,233,0.3), 0 0 16px rgba(14,165,233,0.12)' }}
+                                style={{ boxShadow: '0 0 0 2px rgba(20,184,166,0.3), 0 0 16px rgba(20,184,166,0.12)' }}
                               />
                             ) : (
                               <div className="w-12 h-12 rounded-full flex items-center justify-center text-sm font-bold text-white"
-                                style={{ background: 'linear-gradient(135deg, #0ea5e9, #6366f1)' }}>
+                                style={{ background: 'linear-gradient(135deg, #14b8a6, #10b981)' }}>
                                 {initials}
                               </div>
                             )}
@@ -360,7 +360,7 @@ export default function Navbar() {
                 background: 'rgba(8,12,24,0.92)',
                 backdropFilter: 'blur(24px)',
                 borderRadius: '1rem',
-                border: '1px solid rgba(148,163,184,0.08)',
+                border: '1px solid rgba(122,147,150,0.08)',
                 boxShadow: '0 12px 40px rgba(0,0,0,0.4)',
               }}
             >
@@ -383,7 +383,7 @@ export default function Navbar() {
                           <motion.span
                             layoutId="mob-active"
                             className="inline-block w-1.5 h-1.5 rounded-full ml-2"
-                            style={{ background: 'linear-gradient(135deg, #0ea5e9, #6366f1)', verticalAlign: 'middle' }}
+                            style={{ background: 'linear-gradient(135deg, #14b8a6, #10b981)', verticalAlign: 'middle' }}
                           />
                         )}
                       </Link>
@@ -403,13 +403,13 @@ export default function Navbar() {
                 )}
               </div>
 
-              <div className="px-4 pb-3 pt-1" style={{ borderTop: '1px solid rgba(51,65,85,0.3)' }}>
+              <div className="px-4 pb-3 pt-1" style={{ borderTop: '1px solid rgba(46,66,69,0.3)' }}>
                 {!user ? (
                   <Link to="/login" onClick={() => setMenuOpen(false)}>
                     <motion.div
                       whileTap={{ scale: 0.97 }}
                       className="flex items-center justify-center py-3 rounded-xl text-sm font-semibold text-white"
-                      style={{ background: 'linear-gradient(135deg, #0ea5e9, #6366f1)' }}
+                      style={{ background: 'linear-gradient(135deg, #14b8a6, #10b981)' }}
                     >
                       Get Started
                     </motion.div>
@@ -419,10 +419,10 @@ export default function Navbar() {
                     <div className="flex items-center gap-3">
                       {user.photoURL ? (
                         <img src={user.photoURL} alt="avatar" referrerPolicy="no-referrer"
-                          className="w-9 h-9 rounded-full object-cover" style={{ boxShadow: '0 0 0 2px rgba(14,165,233,0.3)' }} />
+                          className="w-9 h-9 rounded-full object-cover" style={{ boxShadow: '0 0 0 2px rgba(20,184,166,0.3)' }} />
                       ) : (
                         <div className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-white"
-                          style={{ background: 'linear-gradient(135deg, #0ea5e9, #6366f1)' }}>
+                          style={{ background: 'linear-gradient(135deg, #14b8a6, #10b981)' }}>
                           {initials}
                         </div>
                       )}

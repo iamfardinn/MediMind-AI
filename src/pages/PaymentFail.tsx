@@ -25,20 +25,20 @@ export default function PaymentFail() {
         <h1 style={{ fontSize: '1.9rem', fontWeight: 800, color: '#f8fafc', marginBottom: '0.75rem' }}>
           Payment Failed
         </h1>
-        <p style={{ color: '#64748b', fontSize: '0.95rem', lineHeight: 1.65, marginBottom: '2rem' }}>
+        <p style={{ color: '#587174', fontSize: '0.95rem', lineHeight: 1.65, marginBottom: '2rem' }}>
           Your payment could not be processed. No amount has been charged. Please check your details and try again.
         </p>
 
         <div style={{ display: 'flex', gap: '0.875rem', justifyContent: 'center', flexWrap: 'wrap' }}>
           <button
             onClick={() => navigate('/checkout')}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.875rem 1.75rem', borderRadius: '0.875rem', background: 'linear-gradient(135deg,#0ea5e9,#6366f1)', color: '#fff', fontWeight: 600, fontSize: '0.9rem', border: 'none', cursor: 'pointer', boxShadow: '0 8px 24px rgba(14,165,233,0.25)' }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.875rem 1.75rem', borderRadius: '0.875rem', background: 'linear-gradient(135deg,#14b8a6,#10b981)', color: '#fff', fontWeight: 600, fontSize: '0.9rem', border: 'none', cursor: 'pointer', boxShadow: '0 8px 24px rgba(20,184,166,0.25)' }}
           >
             <RefreshCw style={{ width: '0.9rem', height: '0.9rem' }} /> Try Again
           </button>
           <button
             onClick={() => navigate('/pricing')}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.875rem 1.75rem', borderRadius: '0.875rem', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#94a3b8', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer' }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.875rem 1.75rem', borderRadius: '0.875rem', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#7a9396', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer' }}
           >
             <ArrowLeft style={{ width: '0.9rem', height: '0.9rem' }} /> Back to Pricing
           </button>

@@ -70,9 +70,9 @@ function SyncCard({
       style={{
         padding: '2rem 2.25rem',
         background: connected
-          ? `linear-gradient(145deg, rgba(15,23,42,0.95), rgba(10,16,32,0.98))`
-          : 'linear-gradient(145deg, #131f35 0%, #0d1627 100%)',
-        borderColor: connected ? `${accentColor}55` : 'rgba(51,65,85,0.4)',
+          ? `linear-gradient(145deg, rgba(17,28,31,0.95), rgba(10,16,32,0.98))`
+          : 'linear-gradient(145deg, #142226 0%, #0d1627 100%)',
+        borderColor: connected ? `${accentColor}55` : 'rgba(46,66,69,0.4)',
         boxShadow: connected
           ? `0 0 48px ${glowColor}18, 0 8px 32px rgba(0,0,0,0.4)`
           : hovered
@@ -134,7 +134,7 @@ function SyncCard({
             >
               <CardIcon
                 className="w-7 h-7"
-                style={{ color: connected ? accentColor : '#94a3b8' }}
+                style={{ color: connected ? accentColor : '#7a9396' }}
               />
             </div>
           </div>
@@ -214,7 +214,7 @@ function SyncCard({
                   {progress}%
                 </span>
               </div>
-              <div className="w-full h-2 rounded-full overflow-hidden" style={{ background: 'rgba(51,65,85,0.5)' }}>
+              <div className="w-full h-2 rounded-full overflow-hidden" style={{ background: 'rgba(46,66,69,0.5)' }}>
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${progress}%` }}
@@ -384,7 +384,7 @@ export default function DeviceSync() {
           <div
             style={{
               width: '3px', height: '1.75rem', borderRadius: '2px',
-              background: 'linear-gradient(180deg, #10b981, #3b82f6)',
+              background: 'linear-gradient(180deg, #10b981, #06b6d4)',
             }}
           />
           <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
@@ -433,10 +433,10 @@ export default function DeviceSync() {
           title="Google Fit"
           subtitle="OAuth 2.0 Secure"
           description="Sync historical vitals, workout intensity, body temperature averages, and sleep data from any WearOS device via the official Google Fit REST API."
-          accentColor="#0ea5e9"
-          glowColor="rgba(14,165,233,0.6)"
-          gradFrom="#0ea5e9"
-          gradTo="#3b82f6"
+          accentColor="#14b8a6"
+          glowColor="rgba(20,184,166,0.6)"
+          gradFrom="#14b8a6"
+          gradTo="#06b6d4"
           features={[
             { icon: HeartPulse, label: 'Heart Rate' },
             { icon: ShieldCheck, label: 'OAuth 2.0' },

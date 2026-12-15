@@ -25,10 +25,10 @@ import {
 const STRIPE_STYLE = {
   style: {
     base: {
-      color: '#f1f5f9',
+      color: '#e6eeee',
       fontFamily: 'Inter, system-ui, sans-serif',
       fontSize: '14px',
-      '::placeholder': { color: '#475569' },
+      '::placeholder': { color: '#435a5d' },
     },
     invalid: { color: '#f87171' },
   },
@@ -83,23 +83,23 @@ function StripeForm({
   const inputBox: React.CSSProperties = {
     padding: '0.875rem 1rem',
     borderRadius: '0.75rem',
-    background: 'rgba(15,23,42,0.8)',
-    border: '1px solid rgba(51,65,85,0.6)',
+    background: 'rgba(17,28,31,0.8)',
+    border: '1px solid rgba(46,66,69,0.6)',
   }
 
   return (
     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <div>
-        <label style={{ fontSize: '0.78rem', color: '#94a3b8', fontWeight: 600, display: 'block', marginBottom: '0.5rem', letterSpacing: '0.03em' }}>CARD NUMBER</label>
+        <label style={{ fontSize: '0.78rem', color: '#7a9396', fontWeight: 600, display: 'block', marginBottom: '0.5rem', letterSpacing: '0.03em' }}>CARD NUMBER</label>
         <div style={inputBox}><CardNumberElement options={STRIPE_STYLE} /></div>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
         <div>
-          <label style={{ fontSize: '0.78rem', color: '#94a3b8', fontWeight: 600, display: 'block', marginBottom: '0.5rem', letterSpacing: '0.03em' }}>EXPIRY</label>
+          <label style={{ fontSize: '0.78rem', color: '#7a9396', fontWeight: 600, display: 'block', marginBottom: '0.5rem', letterSpacing: '0.03em' }}>EXPIRY</label>
           <div style={inputBox}><CardExpiryElement options={STRIPE_STYLE} /></div>
         </div>
         <div>
-          <label style={{ fontSize: '0.78rem', color: '#94a3b8', fontWeight: 600, display: 'block', marginBottom: '0.5rem', letterSpacing: '0.03em' }}>CVC</label>
+          <label style={{ fontSize: '0.78rem', color: '#7a9396', fontWeight: 600, display: 'block', marginBottom: '0.5rem', letterSpacing: '0.03em' }}>CVC</label>
           <div style={inputBox}><CardCvcElement options={STRIPE_STYLE} /></div>
         </div>
       </div>
@@ -112,7 +112,7 @@ function StripeForm({
           marginTop: '0.5rem',
           padding: '1rem',
           borderRadius: '0.875rem',
-          background: 'linear-gradient(135deg, #0ea5e9, #6366f1)',
+          background: 'linear-gradient(135deg, #14b8a6, #10b981)',
           color: '#fff',
           fontWeight: 700,
           fontSize: '0.95rem',
@@ -123,12 +123,12 @@ function StripeForm({
           alignItems: 'center',
           justifyContent: 'center',
           gap: '0.5rem',
-          boxShadow: '0 8px 28px rgba(14,165,233,0.35)',
+          boxShadow: '0 8px 28px rgba(20,184,166,0.35)',
         }}
       >
         {processing ? <><Loader2 style={{ width: '1rem', height: '1rem', animation: 'spin 1s linear infinite' }} /> Processing…</> : <><Lock style={{ width: '0.9rem', height: '0.9rem' }} /> Pay with Stripe</>}
       </motion.button>
-      <p style={{ textAlign: 'center', fontSize: '0.72rem', color: '#475569' }}>
+      <p style={{ textAlign: 'center', fontSize: '0.72rem', color: '#435a5d' }}>
         🔒 Secured by Stripe · 256-bit SSL encryption
       </p>
     </form>
@@ -170,11 +170,11 @@ function SSLCommerzForm({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       {/* Supported methods */}
-      <div style={{ padding: '1.25rem', borderRadius: '0.875rem', background: 'rgba(15,23,42,0.6)', border: '1px solid rgba(51,65,85,0.4)' }}>
-        <p style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 600, marginBottom: '0.875rem', letterSpacing: '0.03em' }}>SUPPORTED PAYMENT METHODS</p>
+      <div style={{ padding: '1.25rem', borderRadius: '0.875rem', background: 'rgba(17,28,31,0.6)', border: '1px solid rgba(46,66,69,0.4)' }}>
+        <p style={{ fontSize: '0.78rem', color: '#587174', fontWeight: 600, marginBottom: '0.875rem', letterSpacing: '0.03em' }}>SUPPORTED PAYMENT METHODS</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
           {['bKash', 'Nagad', 'Rocket', 'Visa', 'Mastercard', 'DBBL Nexus', 'Dutch-Bangla', 'City Bank'].map(m => (
-            <span key={m} style={{ padding: '4px 10px', borderRadius: '999px', fontSize: '0.72rem', fontWeight: 600, background: 'rgba(14,165,233,0.08)', border: '1px solid rgba(14,165,233,0.18)', color: '#94a3b8' }}>{m}</span>
+            <span key={m} style={{ padding: '4px 10px', borderRadius: '999px', fontSize: '0.72rem', fontWeight: 600, background: 'rgba(20,184,166,0.08)', border: '1px solid rgba(20,184,166,0.18)', color: '#7a9396' }}>{m}</span>
           ))}
         </div>
       </div>
@@ -210,7 +210,7 @@ function SSLCommerzForm({
       >
         {processing ? <><Loader2 style={{ width: '1rem', height: '1rem', animation: 'spin 1s linear infinite' }} /> Redirecting…</> : <><Shield style={{ width: '0.9rem', height: '0.9rem' }} /> Pay with SSLCommerz</>}
       </motion.button>
-      <p style={{ textAlign: 'center', fontSize: '0.72rem', color: '#475569' }}>
+      <p style={{ textAlign: 'center', fontSize: '0.72rem', color: '#435a5d' }}>
         🔒 Secured by SSLCommerz · PCI DSS Compliant
       </p>
     </div>
@@ -225,7 +225,7 @@ const PARTICLES = Array.from({ length: 12 }, (_, i) => ({
   w: 6 + ((i * 3 + 2) % 8),
   h: 6 + ((i * 5 + 1) % 8),
   round: i % 2 === 0,
-  color: ['#34d399', '#0ea5e9', '#f59e0b', '#a855f7', '#f43f5e', '#6366f1'][i % 6],
+  color: ['#34d399', '#14b8a6', '#f59e0b', '#06b6d4', '#f43f5e', '#10b981'][i % 6],
 }))
 
 // ── Success popup overlay ─────────────────────────────────────────────────────
@@ -276,14 +276,14 @@ function SuccessPopup({ plan, billing, onClose }: { plan: PlanId; billing: Billi
         style={{
           width: '100%', maxWidth: '440px',
           borderRadius: '1.5rem', overflow: 'hidden',
-          background: 'linear-gradient(160deg, #131f35 0%, #0f172a 100%)',
+          background: 'linear-gradient(160deg, #142226 0%, #111c1f 100%)',
           border: '1px solid rgba(52,211,153,0.25)',
           boxShadow: '0 32px 80px rgba(0,0,0,0.6), 0 0 60px rgba(52,211,153,0.08)',
           textAlign: 'center',
         }}
       >
         {/* Top gradient bar */}
-        <div style={{ height: '4px', background: 'linear-gradient(90deg, #34d399, #0ea5e9, #6366f1)' }} />
+        <div style={{ height: '4px', background: 'linear-gradient(90deg, #34d399, #14b8a6, #10b981)' }} />
 
         <div style={{ padding: '2.5rem 2rem 2rem' }}>
           {/* Animated check icon */}
@@ -322,7 +322,7 @@ function SuccessPopup({ plan, billing, onClose }: { plan: PlanId; billing: Billi
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            style={{ color: '#94a3b8', fontSize: '0.95rem', marginBottom: '0.25rem' }}
+            style={{ color: '#7a9396', fontSize: '0.95rem', marginBottom: '0.25rem' }}
           >
             You're now on the
           </motion.p>
@@ -336,12 +336,12 @@ function SuccessPopup({ plan, billing, onClose }: { plan: PlanId; billing: Billi
               padding: '0.5rem 1.25rem', borderRadius: '999px', marginBottom: '1rem',
               background: plan === 'premium'
                 ? 'linear-gradient(135deg, rgba(245,158,11,0.15), rgba(239,68,68,0.1))'
-                : 'linear-gradient(135deg, rgba(14,165,233,0.15), rgba(99,102,241,0.1))',
-              border: `1px solid ${plan === 'premium' ? 'rgba(245,158,11,0.3)' : 'rgba(14,165,233,0.3)'}`,
+                : 'linear-gradient(135deg, rgba(20,184,166,0.15), rgba(16,185,129,0.1))',
+              border: `1px solid ${plan === 'premium' ? 'rgba(245,158,11,0.3)' : 'rgba(20,184,166,0.3)'}`,
             }}
           >
-            {plan === 'premium' ? <Crown style={{ width: '1rem', height: '1rem', color: '#f59e0b' }} /> : <Shield style={{ width: '1rem', height: '1rem', color: '#0ea5e9' }} />}
-            <span style={{ fontSize: '1rem', fontWeight: 700, color: plan === 'premium' ? '#fbbf24' : '#38bdf8' }}>
+            {plan === 'premium' ? <Crown style={{ width: '1rem', height: '1rem', color: '#f59e0b' }} /> : <Shield style={{ width: '1rem', height: '1rem', color: '#14b8a6' }} />}
+            <span style={{ fontSize: '1rem', fontWeight: 700, color: plan === 'premium' ? '#fbbf24' : '#2dd4bf' }}>
               {PLAN_LABELS[plan]} · {billing === 'yearly' ? 'Annual' : 'Monthly'}
             </span>
           </motion.div>
@@ -350,7 +350,7 @@ function SuccessPopup({ plan, billing, onClose }: { plan: PlanId; billing: Billi
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6 }}
-            style={{ color: '#475569', fontSize: '0.82rem', marginBottom: '2rem' }}
+            style={{ color: '#435a5d', fontSize: '0.82rem', marginBottom: '2rem' }}
           >
             A confirmation has been sent to your email.
           </motion.p>
@@ -366,12 +366,12 @@ function SuccessPopup({ plan, billing, onClose }: { plan: PlanId; billing: Billi
               onClick={() => navigate('/my-dashboard')}
               style={{
                 flex: 1, padding: '0.875rem', borderRadius: '0.875rem',
-                background: 'rgba(14,165,233,0.1)', border: '1px solid rgba(14,165,233,0.25)',
-                color: '#38bdf8', fontWeight: 600, fontSize: '0.88rem', cursor: 'pointer',
+                background: 'rgba(20,184,166,0.1)', border: '1px solid rgba(20,184,166,0.25)',
+                color: '#2dd4bf', fontWeight: 600, fontSize: '0.88rem', cursor: 'pointer',
                 transition: 'all 0.2s',
               }}
-              onMouseEnter={e => { e.currentTarget.style.background = 'rgba(14,165,233,0.18)' }}
-              onMouseLeave={e => { e.currentTarget.style.background = 'rgba(14,165,233,0.1)' }}
+              onMouseEnter={e => { e.currentTarget.style.background = 'rgba(20,184,166,0.18)' }}
+              onMouseLeave={e => { e.currentTarget.style.background = 'rgba(20,184,166,0.1)' }}
             >
               My Dashboard
             </button>
@@ -379,9 +379,9 @@ function SuccessPopup({ plan, billing, onClose }: { plan: PlanId; billing: Billi
               onClick={() => navigate('/')}
               style={{
                 flex: 1, padding: '0.875rem', borderRadius: '0.875rem',
-                background: 'linear-gradient(135deg, #0ea5e9, #6366f1)',
+                background: 'linear-gradient(135deg, #14b8a6, #10b981)',
                 color: '#fff', fontWeight: 700, fontSize: '0.88rem', border: 'none', cursor: 'pointer',
-                boxShadow: '0 8px 24px rgba(14,165,233,0.3)',
+                boxShadow: '0 8px 24px rgba(20,184,166,0.3)',
                 transition: 'all 0.2s',
               }}
               onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.03)' }}
@@ -426,8 +426,8 @@ export default function Checkout() {
     return (
       <div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ textAlign: 'center' }}>
-          <p style={{ color: '#94a3b8', marginBottom: '1rem' }}>Please sign in to complete your purchase.</p>
-          <Link to="/login" style={{ padding: '0.75rem 2rem', borderRadius: '0.875rem', background: 'linear-gradient(135deg, #0ea5e9, #6366f1)', color: '#fff', fontWeight: 600, textDecoration: 'none' }}>Sign In</Link>
+          <p style={{ color: '#7a9396', marginBottom: '1rem' }}>Please sign in to complete your purchase.</p>
+          <Link to="/login" style={{ padding: '0.75rem 2rem', borderRadius: '0.875rem', background: 'linear-gradient(135deg, #14b8a6, #10b981)', color: '#fff', fontWeight: 600, textDecoration: 'none' }}>Sign In</Link>
         </div>
       </div>
     )
@@ -442,12 +442,12 @@ export default function Checkout() {
 
   const planIcon  = planId === 'premium' ? Crown : planId === 'standard' ? Shield : Zap
   const PlanIcon  = planIcon
-  const planColor = planId === 'premium' ? '#f59e0b' : planId === 'standard' ? '#0ea5e9' : '#64748b'
+  const planColor = planId === 'premium' ? '#f59e0b' : planId === 'standard' ? '#14b8a6' : '#587174'
 
   return (
     <div style={{ minHeight: '100vh', background: '#0b1221', padding: '2rem 1rem 6rem' }}>
       {/* Ambient */}
-      <div style={{ position: 'fixed', top: '-10rem', left: '50%', transform: 'translateX(-50%)', width: '700px', height: '400px', background: 'radial-gradient(ellipse, rgba(14,165,233,0.07) 0%, transparent 70%)', pointerEvents: 'none', zIndex: 0, borderRadius: '50%' }} />
+      <div style={{ position: 'fixed', top: '-10rem', left: '50%', transform: 'translateX(-50%)', width: '700px', height: '400px', background: 'radial-gradient(ellipse, rgba(20,184,166,0.07) 0%, transparent 70%)', pointerEvents: 'none', zIndex: 0, borderRadius: '50%' }} />
 
       <div style={{ position: 'relative', zIndex: 1, maxWidth: '980px', margin: '0 auto' }}>
 
@@ -455,9 +455,9 @@ export default function Checkout() {
         <motion.div initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} style={{ marginBottom: '2rem' }}>
           <button
             onClick={() => navigate('/pricing')}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#64748b', background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 500 }}
-            onMouseEnter={e => (e.currentTarget.style.color = '#f1f5f9')}
-            onMouseLeave={e => (e.currentTarget.style.color = '#64748b')}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#587174', background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 500 }}
+            onMouseEnter={e => (e.currentTarget.style.color = '#e6eeee')}
+            onMouseLeave={e => (e.currentTarget.style.color = '#587174')}
           >
             <ArrowLeft style={{ width: '1rem', height: '1rem' }} /> Back to Pricing
           </button>
@@ -475,15 +475,15 @@ export default function Checkout() {
 
             {/* Plan card */}
             <div style={{ borderRadius: '1.25rem', overflow: 'hidden', border: `1px solid ${planColor}33`, boxShadow: `0 0 40px ${planColor}12`, marginBottom: '1.5rem' }}>
-              <div style={{ height: '3px', background: planId === 'premium' ? 'linear-gradient(90deg,#f59e0b,#ef4444)' : 'linear-gradient(90deg,#0ea5e9,#6366f1)' }} />
+              <div style={{ height: '3px', background: planId === 'premium' ? 'linear-gradient(90deg,#f59e0b,#ef4444)' : 'linear-gradient(90deg,#14b8a6,#10b981)' }} />
               <div style={{ padding: '1.5rem', background: 'linear-gradient(160deg,#111d2e,#0b1221)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.875rem', marginBottom: '1.25rem' }}>
                   <div style={{ width: '2.75rem', height: '2.75rem', borderRadius: '0.75rem', background: `${planColor}22`, border: `1px solid ${planColor}44`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <PlanIcon style={{ width: '1.2rem', height: '1.2rem', color: planColor }} />
                   </div>
                   <div>
-                    <p style={{ fontSize: '1.1rem', fontWeight: 700, color: '#f1f5f9' }}>{PLAN_LABELS[planId]} Plan</p>
-                    <p style={{ fontSize: '0.78rem', color: '#64748b', textTransform: 'capitalize' }}>{billing} billing</p>
+                    <p style={{ fontSize: '1.1rem', fontWeight: 700, color: '#e6eeee' }}>{PLAN_LABELS[planId]} Plan</p>
+                    <p style={{ fontSize: '0.78rem', color: '#587174', textTransform: 'capitalize' }}>{billing} billing</p>
                   </div>
                 </div>
 
@@ -496,18 +496,18 @@ export default function Checkout() {
                   ].map(f => (
                     <div key={f} style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
                       <CheckCircle style={{ width: '0.875rem', height: '0.875rem', color: planColor, flexShrink: 0 }} />
-                      <span style={{ fontSize: '0.83rem', color: '#94a3b8' }}>{f}</span>
+                      <span style={{ fontSize: '0.83rem', color: '#7a9396' }}>{f}</span>
                     </div>
                   ))}
                 </div>
 
-                <div style={{ height: '1px', background: 'rgba(51,65,85,0.4)', marginBottom: '1.25rem' }} />
+                <div style={{ height: '1px', background: 'rgba(46,66,69,0.4)', marginBottom: '1.25rem' }} />
 
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.85rem', color: '#64748b' }}>Total {billing === 'yearly' ? '(billed yearly)' : '(billed monthly)'}</span>
+                  <span style={{ fontSize: '0.85rem', color: '#587174' }}>Total {billing === 'yearly' ? '(billed yearly)' : '(billed monthly)'}</span>
                   <div style={{ textAlign: 'right' }}>
                     <span style={{ fontSize: '1.8rem', fontWeight: 800, color: '#f8fafc' }}>${price}</span>
-                    <span style={{ fontSize: '0.8rem', color: '#64748b' }}>{billing === 'yearly' ? '/yr' : '/mo'}</span>
+                    <span style={{ fontSize: '0.8rem', color: '#587174' }}>{billing === 'yearly' ? '/yr' : '/mo'}</span>
                   </div>
                 </div>
               </div>
@@ -522,7 +522,7 @@ export default function Checkout() {
               ].map(({ icon: I, text }) => (
                 <div key={text} style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
                   <I style={{ width: '0.875rem', height: '0.875rem', color: '#34d399', flexShrink: 0 }} />
-                  <span style={{ fontSize: '0.8rem', color: '#64748b' }}>{text}</span>
+                  <span style={{ fontSize: '0.8rem', color: '#587174' }}>{text}</span>
                 </div>
               ))}
             </div>
@@ -533,7 +533,7 @@ export default function Checkout() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.1 }}
-            style={{ borderRadius: '1.5rem', background: 'linear-gradient(160deg,#111d2e,#0b1221)', border: '1px solid rgba(51,65,85,0.4)', overflow: 'hidden' }}          >
+            style={{ borderRadius: '1.5rem', background: 'linear-gradient(160deg,#111d2e,#0b1221)', border: '1px solid rgba(46,66,69,0.4)', overflow: 'hidden' }}          >
             <div style={{ padding: '2rem' }}>
                 <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: '#f8fafc', marginBottom: '1.75rem' }}>
                   Payment Method
@@ -542,7 +542,7 @@ export default function Checkout() {
                 {/* Gateway selector */}
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.875rem', marginBottom: '2rem' }}>
                   {([
-                    { id: 'stripe',     label: 'Stripe',      sub: 'Card / Apple Pay',  color: '#6366f1' },
+                    { id: 'stripe',     label: 'Stripe',      sub: 'Card / Apple Pay',  color: '#10b981' },
                     { id: 'sslcommerz', label: 'SSLCommerz',  sub: 'bKash / Nagad +',   color: '#16a34a' },
                   ] as const).map(g => (
                     <button
@@ -551,8 +551,8 @@ export default function Checkout() {
                       style={{
                         padding: '1rem',
                         borderRadius: '0.875rem',
-                        border: gateway === g.id ? `2px solid ${g.color}` : '1px solid rgba(51,65,85,0.5)',
-                        background: gateway === g.id ? `${g.color}14` : 'rgba(15,23,42,0.5)',
+                        border: gateway === g.id ? `2px solid ${g.color}` : '1px solid rgba(46,66,69,0.5)',
+                        background: gateway === g.id ? `${g.color}14` : 'rgba(17,28,31,0.5)',
                         cursor: 'pointer',
                         textAlign: 'left',
                         transition: 'all 0.18s',
@@ -561,9 +561,9 @@ export default function Checkout() {
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
                         <CreditCard style={{ width: '1rem', height: '1rem', color: g.color }} />
-                        <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#f1f5f9' }}>{g.label}</span>
+                        <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#e6eeee' }}>{g.label}</span>
                       </div>
-                      <p style={{ fontSize: '0.72rem', color: '#64748b' }}>{g.sub}</p>
+                      <p style={{ fontSize: '0.72rem', color: '#587174' }}>{g.sub}</p>
                     </button>
                   ))}
                 </div>

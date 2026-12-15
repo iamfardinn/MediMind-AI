@@ -73,14 +73,14 @@ export default function Chat() {
         {/* ── Ambient BG ── */}
         <div className="absolute inset-0 pointer-events-none" aria-hidden>
           <div className="absolute top-0 left-1/2 -translate-x-1/2 rounded-full opacity-30"
-            style={{ width: '56rem', height: '40rem', background: 'radial-gradient(ellipse, rgba(14,165,233,0.12) 0%, transparent 70%)' }} />
+            style={{ width: '56rem', height: '40rem', background: 'radial-gradient(ellipse, rgba(20,184,166,0.12) 0%, transparent 70%)' }} />
           <div className="absolute bottom-0 right-0 rounded-full opacity-20"
-            style={{ width: '34rem', height: '34rem', background: 'radial-gradient(circle, rgba(99,102,241,0.1) 0%, transparent 70%)' }} />
+            style={{ width: '34rem', height: '34rem', background: 'radial-gradient(circle, rgba(16,185,129,0.1) 0%, transparent 70%)' }} />
           {[
-            { size: 6, x: '10%', y: '18%', delay: 0, c: 'rgba(14,165,233,0.14)' },
-            { size: 4, x: '86%', y: '28%', delay: 1.5, c: 'rgba(99,102,241,0.11)' },
-            { size: 8, x: '72%', y: '74%', delay: 3, c: 'rgba(14,165,233,0.07)' },
-            { size: 3, x: '24%', y: '78%', delay: 2, c: 'rgba(99,102,241,0.09)' },
+            { size: 6, x: '10%', y: '18%', delay: 0, c: 'rgba(20,184,166,0.14)' },
+            { size: 4, x: '86%', y: '28%', delay: 1.5, c: 'rgba(16,185,129,0.11)' },
+            { size: 8, x: '72%', y: '74%', delay: 3, c: 'rgba(20,184,166,0.07)' },
+            { size: 3, x: '24%', y: '78%', delay: 2, c: 'rgba(16,185,129,0.09)' },
           ].map((o, i) => (
             <motion.div key={i} className="absolute rounded-full"
               style={{ width: `${o.size}rem`, height: `${o.size}rem`, left: o.x, top: o.y, background: o.c, filter: 'blur(20px)' }}
@@ -88,7 +88,7 @@ export default function Chat() {
               transition={{ duration: 6, repeat: Infinity, delay: o.delay, ease: 'easeInOut' }} />
           ))}
           <div className="absolute inset-0 opacity-[0.03]"
-            style={{ backgroundImage: 'linear-gradient(rgba(148,163,184,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.5) 1px,transparent 1px)', backgroundSize: '60px 60px' }} />
+            style={{ backgroundImage: 'linear-gradient(rgba(122,147,150,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(122,147,150,.5) 1px,transparent 1px)', backgroundSize: '60px 60px' }} />
         </div>
 
         {/* ── Content — vertically + horizontally centered ── */}
@@ -105,7 +105,7 @@ export default function Chat() {
               {/* Badge */}
               <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .12 }}
                 className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide mb-9"
-                style={{ background: 'rgba(14,165,233,.08)', border: '1px solid rgba(14,165,233,.18)', color: '#7dd3fc' }}>
+                style={{ background: 'rgba(20,184,166,.08)', border: '1px solid rgba(20,184,166,.18)', color: '#5eead4' }}>
                 <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 AI-Powered Health Assistant
               </motion.div>
@@ -115,7 +115,7 @@ export default function Chat() {
                 <span className="relative inline-block">
                   <span className="bg-linear-to-r from-sky-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">AI health</span>
                   <motion.span className="absolute -bottom-1 left-0 h-0.75 rounded-full"
-                    style={{ background: 'linear-gradient(90deg,#0ea5e9,#6366f1)' }}
+                    style={{ background: 'linear-gradient(90deg,#14b8a6,#10b981)' }}
                     initial={{ width: 0 }} animate={{ width: '100%' }}
                     transition={{ delay: .75, duration: .55, ease: [.22, 1, .36, 1] }} />
                 </span>{' '}
@@ -132,9 +132,9 @@ export default function Chat() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: .25 + i * .08 }}
                     className="flex items-start gap-4 p-5 rounded-xl text-left transition-all duration-200 hover:bg-white/5 group"
-                    style={{ background: 'rgba(15,23,42,.45)', border: '1px solid rgba(51,65,85,.5)' }}>
+                    style={{ background: 'rgba(17,28,31,.45)', border: '1px solid rgba(46,66,69,.5)' }}>
                     <div className="w-11 h-11 rounded-lg flex items-center justify-center shrink-0"
-                      style={{ background: 'linear-gradient(135deg,rgba(14,165,233,.15),rgba(99,102,241,.15))', border: '1px solid rgba(14,165,233,.15)' }}>
+                      style={{ background: 'linear-gradient(135deg,rgba(20,184,166,.15),rgba(16,185,129,.15))', border: '1px solid rgba(20,184,166,.15)' }}>
                       <f.icon className="w-4.5 h-4.5 text-sky-400" />
                     </div>
                     <div className="min-w-0 pt-0.5">
@@ -150,7 +150,7 @@ export default function Chat() {
                 className="flex flex-col sm:flex-row items-center lg:items-start gap-4 mt-2">
                 <Link to="/login"
                   className="group inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl text-white font-bold text-sm transition-all duration-300 hover:scale-[1.03] shadow-lg shadow-sky-500/25"
-                  style={{ background: 'linear-gradient(135deg,#0ea5e9,#6366f1)' }}>
+                  style={{ background: 'linear-gradient(135deg,#14b8a6,#10b981)' }}>
                   <span>Sign In to Start Chatting</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Link>
@@ -168,13 +168,13 @@ export default function Chat() {
 
                 {/* Glow */}
                 <div className="absolute -inset-4 rounded-3xl opacity-40"
-                  style={{ background: 'radial-gradient(ellipse at center,rgba(14,165,233,.18),transparent 70%)', filter: 'blur(30px)' }} />
+                  style={{ background: 'radial-gradient(ellipse at center,rgba(20,184,166,.18),transparent 70%)', filter: 'blur(30px)' }} />
 
                 <div className="relative rounded-2xl overflow-hidden shadow-2xl"
-                  style={{ background: 'rgba(15,23,42,.65)', border: '1px solid rgba(51,65,85,.55)', backdropFilter: 'blur(24px)' }}>
+                  style={{ background: 'rgba(17,28,31,.65)', border: '1px solid rgba(46,66,69,.55)', backdropFilter: 'blur(24px)' }}>
 
                   {/* Window chrome */}
-                  <div className="flex items-center gap-2 px-4 py-3" style={{ borderBottom: '1px solid rgba(51,65,85,.35)' }}>
+                  <div className="flex items-center gap-2 px-4 py-3" style={{ borderBottom: '1px solid rgba(46,66,69,.35)' }}>
                     <div className="flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-full bg-red-500/50" />
                       <span className="w-2.5 h-2.5 rounded-full bg-amber-500/50" />
@@ -199,8 +199,8 @@ export default function Chat() {
                           ? 'rounded-[.9rem_.15rem_.9rem_.9rem] text-white'
                           : 'rounded-[.15rem_.9rem_.9rem_.9rem] text-slate-200'
                           }`} style={{
-                            background: msg.role === 'user' ? 'linear-gradient(135deg,#0ea5e9,#6366f1)' : 'rgba(30,41,59,.8)',
-                            border: msg.role === 'user' ? 'none' : '1px solid rgba(148,163,184,.1)',
+                            background: msg.role === 'user' ? 'linear-gradient(135deg,#14b8a6,#10b981)' : 'rgba(28,43,46,.8)',
+                            border: msg.role === 'user' ? 'none' : '1px solid rgba(122,147,150,.1)',
                           }}>
                           {msg.text}
                         </div>
@@ -211,7 +211,7 @@ export default function Chat() {
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }}
                       className="flex justify-start">
                       <div className="px-3.5 py-2.5 rounded-[.15rem_.9rem_.9rem_.9rem] flex items-center gap-1.5"
-                        style={{ background: 'rgba(30,41,59,.8)', border: '1px solid rgba(148,163,184,.1)' }}>
+                        style={{ background: 'rgba(28,43,46,.8)', border: '1px solid rgba(122,147,150,.1)' }}>
                         {[0, 1, 2].map(j => (
                           <motion.span key={j} className="w-1.5 h-1.5 rounded-full bg-sky-400/50"
                             animate={{ y: [0, -3, 0], opacity: [.35, 1, .35] }}
@@ -224,11 +224,11 @@ export default function Chat() {
                   {/* Locked input */}
                   <div className="px-4 pb-4">
                     <div className="flex items-center gap-2 rounded-lg px-3.5 py-2.5"
-                      style={{ background: 'rgba(15,23,42,.5)', border: '1px solid rgba(51,65,85,.4)' }}>
+                      style={{ background: 'rgba(17,28,31,.5)', border: '1px solid rgba(46,66,69,.4)' }}>
                       <Lock className="w-3.5 h-3.5 text-slate-600 shrink-0" />
                       <span className="text-[12px] text-slate-600 truncate">Sign in to start chatting…</span>
                       <div className="ml-auto w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
-                        style={{ background: 'rgba(14,165,233,.12)' }}>
+                        style={{ background: 'rgba(20,184,166,.12)' }}>
                         <Send className="w-3 h-3 text-sky-500/35" />
                       </div>
                     </div>
@@ -291,7 +291,7 @@ export default function Chat() {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           className="shrink-0 flex items-center justify-between flex-wrap gap-3 pt-5 sm:pt-6 pb-4"
-          style={{ borderBottom: '1px solid rgba(51,65,85,0.3)' }}
+          style={{ borderBottom: '1px solid rgba(46,66,69,0.3)' }}
         >
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-linear-to-br from-sky-500 to-indigo-500 flex items-center justify-center shrink-0 shadow-lg shadow-sky-500/20">
@@ -370,8 +370,8 @@ export default function Chat() {
                     : 'rounded-[0.2rem_1.1rem_1.1rem_1.1rem] border border-slate-700/30 backdrop-blur-md'
                     }`} style={{
                       background: isUser
-                        ? 'linear-gradient(135deg,#0ea5e9,#6366f1)'
-                        : 'rgba(30,41,59,0.85)',
+                        ? 'linear-gradient(135deg,#14b8a6,#10b981)'
+                        : 'rgba(28,43,46,0.85)',
                     }}>
                     {isUser ? (
                       <p className="m-0">{msg.content}</p>
@@ -398,7 +398,7 @@ export default function Chat() {
                 <Bot className="w-3.5 h-3.5 text-white" />
               </div>
               <div className="inline-block max-w-[min(82%,640px)] min-w-0 shrink px-4 py-2.5 rounded-[0.2rem_1.1rem_1.1rem_1.1rem] text-[0.825rem] leading-relaxed wrap-break-word text-slate-100 border border-slate-700/30 backdrop-blur-md"
-                style={{ background: 'rgba(30,41,59,0.85)' }}>
+                style={{ background: 'rgba(28,43,46,0.85)' }}>
                 {streamingText ? <MdContent>{streamingText}</MdContent> : <TypingIndicator />}
               </div>
             </motion.div>
@@ -407,7 +407,7 @@ export default function Chat() {
         </div>
 
         {/* ── Bottom area: plan banner + input ── */}
-        <div className="shrink-0 flex flex-col gap-3 pt-3" style={{ borderTop: '1px solid rgba(51,65,85,0.25)' }}>
+        <div className="shrink-0 flex flex-col gap-3 pt-3" style={{ borderTop: '1px solid rgba(46,66,69,0.25)' }}>
           {/* Free plan banner */}
           {isFree && (
             <div className="flex flex-col items-center gap-2">
@@ -421,7 +421,7 @@ export default function Chat() {
                   <p className="text-[11px] text-slate-500">Upgrade to Standard or Premium for unlimited AI chat.</p>
                   <Link to="/pricing"
                     className="px-5 py-2 rounded-xl text-white text-xs font-semibold transition-all hover:scale-105 shadow-lg"
-                    style={{ background: 'linear-gradient(135deg, #0ea5e9, #6366f1)', boxShadow: '0 4px 20px rgba(14,165,233,0.25)' }}>
+                    style={{ background: 'linear-gradient(135deg, #14b8a6, #10b981)', boxShadow: '0 4px 20px rgba(20,184,166,0.25)' }}>
                     Upgrade Plan
                   </Link>
                 </div>
@@ -432,7 +432,7 @@ export default function Chat() {
           {/* Input */}
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
             <div className="rounded-2xl flex items-end gap-2.5 sm:gap-3 px-3 py-2.5 sm:px-4 sm:py-3 transition-colors focus-within:border-sky-500/40"
-              style={{ background: 'rgba(15,23,42,0.6)', border: '1px solid rgba(51,65,85,0.5)', backdropFilter: 'blur(12px)' }}>
+              style={{ background: 'rgba(17,28,31,0.6)', border: '1px solid rgba(46,66,69,0.5)', backdropFilter: 'blur(12px)' }}>
               <textarea
                 ref={textareaRef}
                 value={input}

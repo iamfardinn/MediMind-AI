@@ -67,13 +67,13 @@ function StatCard({
   barPct: number
 }) {
   const TrendIcon = trend === 'up' ? TrendingUp : trend === 'down' ? TrendingDown : Minus
-  const trendColor = trend === 'up' ? '#34d399' : trend === 'down' ? '#f87171' : '#94a3b8'
+  const trendColor = trend === 'up' ? '#34d399' : trend === 'down' ? '#f87171' : '#7a9396'
   return (
     <MagneticCard
       glowColor={glowColor}
       className="relative overflow-hidden rounded-2xl cursor-default group"
       style={{
-        background: 'linear-gradient(160deg, #131f35 0%, #0f172a 100%)',
+        background: 'linear-gradient(160deg, #142226 0%, #111c1f 100%)',
         border: `1px solid ${glowColor}33`,
         padding: '1.6rem',
         transition: 'border-color 0.3s, box-shadow 0.3s',
@@ -110,14 +110,14 @@ function StatCard({
         <span style={{ fontSize: '2.4rem', fontWeight: 800, color: '#fff', lineHeight: 1, letterSpacing: '-0.02em' }}>
           {value}
         </span>
-        <span style={{ fontSize: '0.85rem', color: '#94a3b8', marginLeft: '0.35rem', fontWeight: 400 }}>{unit}</span>
+        <span style={{ fontSize: '0.85rem', color: '#7a9396', marginLeft: '0.35rem', fontWeight: 400 }}>{unit}</span>
       </div>
 
       {/* Label */}
-      <p style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 500, marginBottom: '1.1rem' }}>{label}</p>
+      <p style={{ fontSize: '0.8rem', color: '#7a9396', fontWeight: 500, marginBottom: '1.1rem' }}>{label}</p>
 
       {/* Progress bar */}
-      <div style={{ height: '4px', borderRadius: '9999px', background: 'rgba(51,65,85,0.6)', marginBottom: '1rem', overflow: 'hidden' }}>
+      <div style={{ height: '4px', borderRadius: '9999px', background: 'rgba(46,66,69,0.6)', marginBottom: '1rem', overflow: 'hidden' }}>
         <motion.div
           initial={{ width: 0 }}
           animate={{ width: `${barPct}%` }}
@@ -129,7 +129,7 @@ function StatCard({
       {/* Trend row */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
         <TrendIcon style={{ width: '0.875rem', height: '0.875rem', color: trendColor, flexShrink: 0 }} />
-        <span style={{ fontSize: '0.72rem', color: trendColor, fontWeight: 600 }}>{trendValue}</span>        <span style={{ fontSize: '0.72rem', color: '#64748b', marginLeft: '0.1rem' }}>vs last month</span>
+        <span style={{ fontSize: '0.72rem', color: trendColor, fontWeight: 600 }}>{trendValue}</span>        <span style={{ fontSize: '0.72rem', color: '#587174', marginLeft: '0.1rem' }}>vs last month</span>
       </div>
     </MagneticCard>
   )
@@ -139,7 +139,7 @@ function StatCard({
 
 const TABS = [
   { key: 'heartRate', label: 'Heart Rate', unit: 'bpm', color: '#f43f5e', gradFrom: '#f43f5e', gradTo: '#ec4899' },
-  { key: 'bloodPressure', label: 'Blood Pressure', unit: 'mmHg', color: '#0ea5e9', gradFrom: '#0ea5e9', gradTo: '#6366f1' },
+  { key: 'bloodPressure', label: 'Blood Pressure', unit: 'mmHg', color: '#14b8a6', gradFrom: '#14b8a6', gradTo: '#10b981' },
   { key: 'temperature', label: 'Temperature', unit: '°F', color: '#f59e0b', gradFrom: '#f59e0b', gradTo: '#f97316' },
   { key: 'oxygenSat', label: 'O₂ Saturation', unit: '%', color: '#10b981', gradFrom: '#10b981', gradTo: '#14b8a6' },
 ] as const
@@ -166,11 +166,11 @@ function ChartTooltip({
 }) {
   if (!active || !payload?.length) return null
   return (
-    <div style={{ background: 'rgba(15,23,42,0.95)', border: `1px solid ${accentColor}44`, borderRadius: '0.75rem', padding: '0.85rem 1.1rem', backdropFilter: 'blur(8px)' }}>
-      <p style={{ fontSize: '0.7rem', color: '#64748b', marginBottom: '0.5rem', fontWeight: 500 }}>{label}</p>
+    <div style={{ background: 'rgba(17,28,31,0.95)', border: `1px solid ${accentColor}44`, borderRadius: '0.75rem', padding: '0.85rem 1.1rem', backdropFilter: 'blur(8px)' }}>
+      <p style={{ fontSize: '0.7rem', color: '#587174', marginBottom: '0.5rem', fontWeight: 500 }}>{label}</p>
       {payload.map(p => (
         <p key={p.name} style={{ fontSize: '0.88rem', color: p.color, fontWeight: 700 }}>
-          {p.value} <span style={{ fontWeight: 400, color: '#94a3b8', fontSize: '0.75rem' }}>{unit}</span>
+          {p.value} <span style={{ fontWeight: 400, color: '#7a9396', fontSize: '0.75rem' }}>{unit}</span>
         </p>
       ))}
     </div>
@@ -204,10 +204,10 @@ function TrendPanel({ vitals }: { vitals: VitalEntry[]; latest: VitalEntry }) {
     <motion.div
       {...fadeUp(0.1)}
       className="rounded-3xl overflow-hidden"
-      style={{ background: 'linear-gradient(160deg, #131f35 0%, #0f172a 100%)', border: '1px solid rgba(51,65,85,0.5)' }}
+      style={{ background: 'linear-gradient(160deg, #142226 0%, #111c1f 100%)', border: '1px solid rgba(46,66,69,0.5)' }}
     >
       {/* Tab bar */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0', borderBottom: '1px solid rgba(51,65,85,0.5)', padding: '0 1.5rem', overflowX: 'auto' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0', borderBottom: '1px solid rgba(46,66,69,0.5)', padding: '0 1.5rem', overflowX: 'auto' }}>
         {TABS.map(t => {
           const isActive = t.key === activeTab
           return (
@@ -218,7 +218,7 @@ function TrendPanel({ vitals }: { vitals: VitalEntry[]; latest: VitalEntry }) {
                 padding: '1.15rem 1.35rem',
                 fontSize: '0.8rem',
                 fontWeight: isActive ? 700 : 500,
-                color: isActive ? t.color : '#64748b',
+                color: isActive ? t.color : '#587174',
                 borderBottom: isActive ? `2px solid ${t.color}` : '2px solid transparent',
                 background: 'transparent',
                 border: 'none',
@@ -245,15 +245,15 @@ function TrendPanel({ vitals }: { vitals: VitalEntry[]; latest: VitalEntry }) {
             { label: 'Max', value: maxVal },
           ].map(s => (
             <div key={s.label} style={{ background: `${tab.color}10`, border: `1px solid ${tab.color}25`, borderRadius: '0.875rem', padding: '0.6rem 1rem' }}>
-              <span style={{ fontSize: '0.6rem', color: '#64748b', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase' as const, display: 'block' }}>{s.label}</span>
+              <span style={{ fontSize: '0.6rem', color: '#587174', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase' as const, display: 'block' }}>{s.label}</span>
               <span style={{ fontSize: '1.2rem', fontWeight: 800, color: '#fff', lineHeight: 1 }}>
-                {s.value} <span style={{ fontSize: '0.7rem', fontWeight: 400, color: '#94a3b8' }}>{tab.unit}</span>
+                {s.value} <span style={{ fontSize: '0.7rem', fontWeight: 400, color: '#7a9396' }}>{tab.unit}</span>
               </span>
             </div>
           ))}
           <div className="ml-auto flex items-center gap-1.5">
             <span style={{ width: '8px', height: '8px', borderRadius: '9999px', background: tab.color, display: 'inline-block', boxShadow: `0 0 6px ${tab.color}` }} />
-            <span style={{ fontSize: '0.7rem', color: '#64748b' }}>{vitals.length} entries</span>
+            <span style={{ fontSize: '0.7rem', color: '#587174' }}>{vitals.length} entries</span>
           </div>
         </div>
 
@@ -264,20 +264,20 @@ function TrendPanel({ vitals }: { vitals: VitalEntry[]; latest: VitalEntry }) {
               <LineChart data={chartData} margin={{ top: 8, right: 16, left: -18, bottom: 0 }}>
                 <defs>
                   <linearGradient id="bpSys" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#0ea5e9" />
-                    <stop offset="100%" stopColor="#6366f1" />
+                    <stop offset="0%" stopColor="#14b8a6" />
+                    <stop offset="100%" stopColor="#10b981" />
                   </linearGradient>
                   <linearGradient id="bpDia" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#6366f1" />
-                    <stop offset="100%" stopColor="#a78bfa" />
+                    <stop offset="0%" stopColor="#10b981" />
+                    <stop offset="100%" stopColor="#22d3ee" />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(51,65,85,0.4)" vertical={false} />
-                <XAxis dataKey="date" tick={{ fill: '#475569', fontSize: 11 }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fill: '#475569', fontSize: 11 }} axisLine={false} tickLine={false} />                <Tooltip content={(props) => <ChartTooltip {...props} unit={tab.unit} accentColor={tab.color} />} />
-                <Legend wrapperStyle={{ fontSize: '0.75rem', color: '#94a3b8', paddingTop: '1rem' }} />
-                <Line type="monotone" dataKey="sys" name="Systolic" stroke="url(#bpSys)" strokeWidth={2.5} dot={false} activeDot={{ r: 5, fill: '#0ea5e9' }} />
-                <Line type="monotone" dataKey="dia" name="Diastolic" stroke="url(#bpDia)" strokeWidth={2} strokeDasharray="5 3" dot={false} activeDot={{ r: 5, fill: '#6366f1' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(46,66,69,0.4)" vertical={false} />
+                <XAxis dataKey="date" tick={{ fill: '#435a5d', fontSize: 11 }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fill: '#435a5d', fontSize: 11 }} axisLine={false} tickLine={false} />                <Tooltip content={(props) => <ChartTooltip {...props} unit={tab.unit} accentColor={tab.color} />} />
+                <Legend wrapperStyle={{ fontSize: '0.75rem', color: '#7a9396', paddingTop: '1rem' }} />
+                <Line type="monotone" dataKey="sys" name="Systolic" stroke="url(#bpSys)" strokeWidth={2.5} dot={false} activeDot={{ r: 5, fill: '#14b8a6' }} />
+                <Line type="monotone" dataKey="dia" name="Diastolic" stroke="url(#bpDia)" strokeWidth={2} strokeDasharray="5 3" dot={false} activeDot={{ r: 5, fill: '#10b981' }} />
               </LineChart>
             ) : (
               <AreaChart data={chartData} margin={{ top: 8, right: 16, left: -18, bottom: 0 }}>
@@ -291,9 +291,9 @@ function TrendPanel({ vitals }: { vitals: VitalEntry[]; latest: VitalEntry }) {
                     <stop offset="100%" stopColor={tab.gradTo} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(51,65,85,0.4)" vertical={false} />
-                <XAxis dataKey="date" tick={{ fill: '#475569', fontSize: 11 }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fill: '#475569', fontSize: 11 }} axisLine={false} tickLine={false} />                <Tooltip content={(props) => <ChartTooltip {...props} unit={tab.unit} accentColor={tab.color} />} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(46,66,69,0.4)" vertical={false} />
+                <XAxis dataKey="date" tick={{ fill: '#435a5d', fontSize: 11 }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fill: '#435a5d', fontSize: 11 }} axisLine={false} tickLine={false} />                <Tooltip content={(props) => <ChartTooltip {...props} unit={tab.unit} accentColor={tab.color} />} />
                 <Area
                   type="monotone"
                   dataKey={activeTab}
@@ -318,7 +318,7 @@ function SectionHeader({ title, subtitle }: { title: string; subtitle?: string }
   return (
     <div style={{ marginBottom: '2rem' }}>
       <div className="flex items-center gap-3 mb-2">
-        <div style={{ width: '3px', height: '1.5rem', borderRadius: '2px', background: 'linear-gradient(180deg, #0ea5e9, #6366f1)' }} />
+        <div style={{ width: '3px', height: '1.5rem', borderRadius: '2px', background: 'linear-gradient(180deg, #14b8a6, #10b981)' }} />
         <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">{title}</h2>
       </div>
       {subtitle && <p className="text-sm text-slate-500 ml-5">{subtitle}</p>}
@@ -330,8 +330,8 @@ function SectionHeader({ title, subtitle }: { title: string; subtitle?: string }
 
 // ─── Floating Side Tabs ───────────────────────────────────────────────────────
 const SIDE_TABS = [
-  { icon: MessageSquare, label: 'AI Chat', to: '/chat', color: '#0ea5e9', glow: 'rgba(14,165,233,0.4)' },
-  { icon: Stethoscope, label: 'Doctors', to: '/doctors', color: '#8b5cf6', glow: 'rgba(139,92,246,0.4)' },
+  { icon: MessageSquare, label: 'AI Chat', to: '/chat', color: '#14b8a6', glow: 'rgba(20,184,166,0.4)' },
+  { icon: Stethoscope, label: 'Doctors', to: '/doctors', color: '#06b6d4', glow: 'rgba(6,182,212,0.4)' },
   { icon: Shield, label: 'Symptoms', to: '/symptoms', color: '#10b981', glow: 'rgba(16,185,129,0.4)' },
   { icon: LayoutDashboard, label: 'Dashboard', to: '/my-dashboard', color: '#f59e0b', glow: 'rgba(245,158,11,0.4)' },
   { icon: CreditCard, label: 'Pricing', to: '/pricing', color: '#ec4899', glow: 'rgba(236,72,153,0.4)' },
@@ -380,8 +380,8 @@ function FloatingSideTabs() {
                     padding: '0.6rem 0.75rem', borderRadius: '0.875rem',
                     background: isHovered
                       ? `linear-gradient(135deg, ${tab.color}22, ${tab.color}10)`
-                      : 'rgba(15,23,42,0.85)',
-                    border: `1px solid ${isHovered ? tab.color + '55' : 'rgba(51,65,85,0.5)'}`,
+                      : 'rgba(17,28,31,0.85)',
+                    border: `1px solid ${isHovered ? tab.color + '55' : 'rgba(46,66,69,0.5)'}`,
                     backdropFilter: 'blur(12px)',
                     boxShadow: isHovered ? `0 0 20px ${tab.glow}` : '0 4px 12px rgba(0,0,0,0.3)',
                     textDecoration: 'none',
@@ -393,7 +393,7 @@ function FloatingSideTabs() {
                 >
                   <Icon style={{
                     width: '1.1rem', height: '1.1rem',
-                    color: isHovered ? tab.color : '#94a3b8',
+                    color: isHovered ? tab.color : '#7a9396',
                     transition: 'color 0.2s',
                     flexShrink: 0,
                   }} />
@@ -522,7 +522,7 @@ export default function Dashboard() {
   const latest = vitals[vitals.length - 1]
   const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
   return (
-    <div style={{ width: '100%', minHeight: '100vh', backgroundColor: '#0f172a', position: 'relative', overflow: 'hidden' }}>      {/* Ambient background glow that follows cursor */}
+    <div style={{ width: '100%', minHeight: '100vh', backgroundColor: '#111c1f', position: 'relative', overflow: 'hidden' }}>      {/* Ambient background glow that follows cursor */}
       <CustomCursor />
       {/* Floating side quick-action tabs */}
       <FloatingSideTabs />
@@ -531,12 +531,12 @@ export default function Dashboard() {
       <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '500px', overflow: 'hidden', pointerEvents: 'none', zIndex: 0 }}>
         {[
           { Icon: Heart, x: '10%', y: '15%', size: 28, delay: 0, color: 'rgba(244,63,94,0.08)' },
-          { Icon: Brain, x: '85%', y: '20%', size: 32, delay: 0.5, color: 'rgba(14,165,233,0.08)' },
+          { Icon: Brain, x: '85%', y: '20%', size: 32, delay: 0.5, color: 'rgba(20,184,166,0.08)' },
           { Icon: Shield, x: '75%', y: '60%', size: 24, delay: 1, color: 'rgba(16,185,129,0.07)' },
-          { Icon: Activity, x: '20%', y: '70%', size: 26, delay: 1.5, color: 'rgba(99,102,241,0.08)' },
+          { Icon: Activity, x: '20%', y: '70%', size: 26, delay: 1.5, color: 'rgba(16,185,129,0.08)' },
           { Icon: Zap, x: '50%', y: '25%', size: 20, delay: 0.8, color: 'rgba(245,158,11,0.07)' },
           { Icon: Thermometer, x: '35%', y: '55%', size: 22, delay: 1.2, color: 'rgba(249,115,22,0.07)' },
-          { Icon: Stethoscope, x: '65%', y: '40%', size: 30, delay: 0.3, color: 'rgba(139,92,246,0.08)' },
+          { Icon: Stethoscope, x: '65%', y: '40%', size: 30, delay: 0.3, color: 'rgba(6,182,212,0.08)' },
         ].map(({ Icon, x, y, size, delay, color }, i) => (
           <motion.div
             key={i}
@@ -575,7 +575,7 @@ export default function Dashboard() {
                   position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)',
                   width: `${140 + i * 80}px`, height: `${140 + i * 80}px`,
                   borderRadius: '9999px',
-                  border: '1px solid rgba(14,165,233,0.15)',
+                  border: '1px solid rgba(20,184,166,0.15)',
                 }}
               />
             ))}
@@ -626,7 +626,7 @@ export default function Dashboard() {
                 whileTap={{ scale: 0.97 }}
                 className="flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold text-white cursor-pointer shadow-lg shadow-sky-500/25 transition-all"
                 style={{
-                  background: 'linear-gradient(135deg, #0ea5e9, #6366f1)',
+                  background: 'linear-gradient(135deg, #14b8a6, #10b981)',
                 }}
               >
                 <Brain className="w-4 h-4" />
@@ -661,8 +661,8 @@ export default function Dashboard() {
               <ScrollReveal direction="up" delay={0.12}><StatCard
                 index={1} icon={Activity} label="Blood Pressure"
                 value={`${latest.bloodPressureSys}/${latest.bloodPressureDia}`} unit="mmHg" sub="Sys / Dia"
-                gradientFrom="#0ea5e9" gradientTo="#3b82f6"
-                glowColor="#0ea5e9" trend="stable" trendValue="No change" barPct={60}
+                gradientFrom="#14b8a6" gradientTo="#06b6d4"
+                glowColor="#14b8a6" trend="stable" trendValue="No change" barPct={60}
               /></ScrollReveal>
               <ScrollReveal direction="up" delay={0.19}><StatCard
                 index={2} icon={Thermometer} label="Temperature"
@@ -705,13 +705,13 @@ export default function Dashboard() {
             <SectionHeader title="AI Tools" subtitle="Powered by GitHub Copilot — real-time intelligence" /><div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {/* ── Card 1: AI Medical Assistant ── */}
               <MagneticCard
-                glowColor="#0ea5e9"
+                glowColor="#14b8a6"
                 className="relative overflow-hidden rounded-3xl flex flex-col"
-                style={{ background: 'linear-gradient(145deg, #0c1a2e 0%, #0f172a 60%, #0c1929 100%)', border: '1px solid rgba(14,165,233,0.2)', padding: '2rem' }}
+                style={{ background: 'linear-gradient(145deg, #0c1a2e 0%, #111c1f 60%, #0c1929 100%)', border: '1px solid rgba(20,184,166,0.2)', padding: '2rem' }}
               >
                 {/* Decorative blob */}
-                <div style={{ position: 'absolute', top: '-3rem', right: '-3rem', width: '10rem', height: '10rem', borderRadius: '9999px', background: 'radial-gradient(circle, rgba(14,165,233,0.25) 0%, transparent 70%)', pointerEvents: 'none' }} />
-                <div style={{ position: 'absolute', bottom: '-2rem', left: '-2rem', width: '8rem', height: '8rem', borderRadius: '9999px', background: 'radial-gradient(circle, rgba(99,102,241,0.2) 0%, transparent 70%)', pointerEvents: 'none' }} />
+                <div style={{ position: 'absolute', top: '-3rem', right: '-3rem', width: '10rem', height: '10rem', borderRadius: '9999px', background: 'radial-gradient(circle, rgba(20,184,166,0.25) 0%, transparent 70%)', pointerEvents: 'none' }} />
+                <div style={{ position: 'absolute', bottom: '-2rem', left: '-2rem', width: '8rem', height: '8rem', borderRadius: '9999px', background: 'radial-gradient(circle, rgba(16,185,129,0.2) 0%, transparent 70%)', pointerEvents: 'none' }} />
 
                 {/* Top badge */}
                 <div className="flex items-center justify-between" style={{ marginBottom: '1.5rem' }}>
@@ -720,7 +720,7 @@ export default function Dashboard() {
                 </div>
 
                 {/* Icon */}
-                <div style={{ width: '3.5rem', height: '3.5rem', borderRadius: '1rem', background: 'linear-gradient(135deg, #0ea5e9, #6366f1)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem', boxShadow: '0 0 24px rgba(14,165,233,0.4)' }}>
+                <div style={{ width: '3.5rem', height: '3.5rem', borderRadius: '1rem', background: 'linear-gradient(135deg, #14b8a6, #10b981)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem', boxShadow: '0 0 24px rgba(20,184,166,0.4)' }}>
                   <Brain className="w-7 h-7 text-white" />
                 </div>
 
@@ -733,8 +733,8 @@ export default function Dashboard() {
                 <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', marginBottom: '1.75rem' }}>
                   {['Instant symptom triage', 'Drug interaction checks', 'Personalised health tips'].map(f => (
                     <li key={f} className="flex items-center gap-2 text-xs text-slate-300">
-                      <span style={{ width: '1.25rem', height: '1.25rem', borderRadius: '9999px', background: 'rgba(14,165,233,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                        <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1 4l2 2 4-4" stroke="#38bdf8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                      <span style={{ width: '1.25rem', height: '1.25rem', borderRadius: '9999px', background: 'rgba(20,184,166,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                        <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1 4l2 2 4-4" stroke="#2dd4bf" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
                       </span>
                       {f}
                     </li>
@@ -749,7 +749,7 @@ export default function Dashboard() {
 
                 {/* CTA */}
                 <Link to="/chat" className="flex items-center justify-center gap-2 rounded-xl text-white text-sm font-semibold transition-all duration-200 hover:opacity-90 hover:scale-[1.02]"
-                  style={{ padding: '0.75rem', background: 'linear-gradient(135deg, #0ea5e9, #6366f1)', boxShadow: '0 4px 20px rgba(14,165,233,0.3)' }}>
+                  style={{ padding: '0.75rem', background: 'linear-gradient(135deg, #14b8a6, #10b981)', boxShadow: '0 4px 20px rgba(20,184,166,0.3)' }}>
                   Start Chatting <ArrowUpRight className="w-4 h-4" />              </Link>
               </MagneticCard>
 
@@ -757,7 +757,7 @@ export default function Dashboard() {
               <MagneticCard
                 glowColor="#10b981"
                 className="relative overflow-hidden rounded-3xl flex flex-col"
-                style={{ background: 'linear-gradient(145deg, #0a1f18 0%, #0f172a 60%, #0a1a14 100%)', border: '1px solid rgba(16,185,129,0.2)', padding: '2rem' }}
+                style={{ background: 'linear-gradient(145deg, #0a1f18 0%, #111c1f 60%, #0a1a14 100%)', border: '1px solid rgba(16,185,129,0.2)', padding: '2rem' }}
               >
                 <div style={{ position: 'absolute', top: '-3rem', right: '-3rem', width: '10rem', height: '10rem', borderRadius: '9999px', background: 'radial-gradient(circle, rgba(16,185,129,0.25) 0%, transparent 70%)', pointerEvents: 'none' }} />
                 <div style={{ position: 'absolute', bottom: '-2rem', left: '-2rem', width: '8rem', height: '8rem', borderRadius: '9999px', background: 'radial-gradient(circle, rgba(20,184,166,0.2) 0%, transparent 70%)', pointerEvents: 'none' }} />
@@ -801,7 +801,7 @@ export default function Dashboard() {
               <MagneticCard
                 glowColor="#f59e0b"
                 className="relative overflow-hidden rounded-3xl flex flex-col"
-                style={{ background: 'linear-gradient(145deg, #1a1200 0%, #0f172a 60%, #1a1200 100%)', border: '1px solid rgba(245,158,11,0.2)', padding: '2rem' }}
+                style={{ background: 'linear-gradient(145deg, #1a1200 0%, #111c1f 60%, #1a1200 100%)', border: '1px solid rgba(245,158,11,0.2)', padding: '2rem' }}
               >
                 <div style={{ position: 'absolute', top: '-3rem', right: '-3rem', width: '10rem', height: '10rem', borderRadius: '9999px', background: 'radial-gradient(circle, rgba(245,158,11,0.25) 0%, transparent 70%)', pointerEvents: 'none' }} />
                 <div style={{ position: 'absolute', bottom: '-2rem', left: '-2rem', width: '8rem', height: '8rem', borderRadius: '9999px', background: 'radial-gradient(circle, rgba(249,115,22,0.2) 0%, transparent 70%)', pointerEvents: 'none' }} />
