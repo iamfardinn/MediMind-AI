@@ -1,58 +1,40 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { Suspense } from 'react'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useAuthStore } from './store/useAuthStore'
 import { useAuthListener } from './hooks/useAuthListener'
+import { useSeo } from './seo/useSeo'
+import { PAGE_LIST } from './routes'
 import Navbar from './components/Navbar'
-import Dashboard from './pages/Dashboard'
-import Chat from './pages/Chat'
-import SymptomChecker from './pages/SymptomChecker'
-import Pricing from './pages/Pricing'
-import Checkout from './pages/Checkout'
-import PaymentSuccess from './pages/PaymentSuccess'
-import PaymentFail from './pages/PaymentFail'
-import PaymentCancel from './pages/PaymentCancel'
-import MyDashboard from './pages/MyDashboard'
-import Doctors from './pages/Doctors'
-import Login from './pages/Login'
-import './App.css'
+import Footer from './components/Footer'
+
+/** These need to know who is signed in before they can show anything */
+const NEEDS_SESSION = ['/my-dashboard', '/checkout', '/login']
 
 function App() {
   useAuthListener()
+  useSeo()
   const { user, loading } = useAuthStore()
-
-  // While Firebase is restoring session, show a minimal spinner
-  if (loading) {
-    return (
-      <div className="w-full min-h-screen bg-slate-950 flex items-center justify-center">
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 rounded-full border-2 border-sky-500 border-t-transparent animate-spin" />
-          <p className="text-slate-500 text-sm">Loading MediMind…</p>
-        </div>
-      </div>
-    )
-  }
+  const { pathname } = useLocation()
+  const waiting = loading && NEEDS_SESSION.includes(pathname)
 
   return (
-    <BrowserRouter>
-      <div className="w-full min-h-screen bg-slate-950">
-        <Navbar />
-        <main className="w-full">
-          <Routes>
-            {/* Login page — redirect to home if already logged in */}
-            <Route path="/login" element={user ? <Navigate to="/" replace /> : <Login />} />
-            <Route path="/"                  element={<Dashboard />} />
-            <Route path="/my-dashboard"      element={<MyDashboard />} />
-            <Route path="/doctors"           element={<Doctors />} />
-            <Route path="/chat"              element={<Chat />} />
-            <Route path="/symptoms"          element={<SymptomChecker />} />
-            <Route path="/pricing"           element={<Pricing />} />
-            <Route path="/checkout"          element={<Checkout />} />
-            <Route path="/payment/success"   element={<PaymentSuccess />} />
-            <Route path="/payment/fail"      element={<PaymentFail />} />
-            <Route path="/payment/cancel"    element={<PaymentCancel />} />
-          </Routes>
-        </main>
-      </div>
-    </BrowserRouter>
+    <>
+      <Navbar />
+      <main id="main" className="min-h-[70vh]">
+        {waiting ? (
+          <p role="status" className="py-32 text-center text-muted">Loading your account…</p>
+        ) : (
+          <Suspense fallback={null}>
+            <Routes>
+              {PAGE_LIST.map(({ path, Page }) => (
+                <Route key={path} path={path} element={path === '/login' && user ? <Navigate to="/" replace /> : <Page />} />
+              ))}
+            </Routes>
+          </Suspense>
+        )}
+      </main>
+      {pathname !== '/chat' && <Footer />}
+    </>
   )
 }
 

@@ -1,0 +1,51 @@
+.price-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; padding: clamp(20px, 3vw, 44px) clamp(4px, 2vw, 32px) clamp(24px, 3vw, 40px); }
+.price-head h1 { max-width: 9em; font-size: clamp(2.9rem, 7.4vw, 6.6rem); }
+.switch { display: flex; padding: 5px; border-radius: 99px; background: #fff; }
+.switch button { min-height: 46px; padding: 0 clamp(14px, 1.6vw, 22px); border-radius: 99px; font-weight: 700; transition: background .2s, color .2s; }
+.switch button[aria-pressed="true"] { background: var(--color-ink); color: #fff; }
+
+/* Three slabs on one sheet, each cut on the same diagonal as the home hero */
+.slabs { --cut: 5vw; display: grid; grid-template-columns: 1fr 1.12fr 1.12fr; overflow: clip; border-radius: 28px; background: var(--color-blush); }
+.slab { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(28px, 3vw, 48px) clamp(24px, 2.6vw, 44px); }
+.slab + .slab { padding-left: clamp(28px, 4vw, 64px); }
+.slab-standard { color: #fff; }
+.slab-premium { color: #fff; }
+.slab + .slab::before { content: ""; position: absolute; inset: 0 0 0 calc(var(--cut) * -.5); z-index: -1; clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); animation: drop .8s cubic-bezier(.2, .9, .25, 1) both; }
+.slab-standard::before { right: calc(var(--cut) * -1) !important; background: var(--color-red); }
+.slab-premium::before { background: var(--color-ink); animation-delay: .1s !important; }
+@keyframes drop { from { transform: translateY(100%); } }
+.slab h2 { font: 400 clamp(1.8rem, 2.6vw, 2.5rem)/1.1 var(--font-display); text-transform: uppercase; }
+.slab .swarm { flex: none; width: min(100%, 380px); min-height: 0; height: clamp(210px, 21vw, 310px); }
+.slab-price { line-height: 1.5; }
+.slab-price b { display: block; font-size: 1.35rem; }
+.slab-line { max-width: 22em; margin: 1rem 0 1.8rem; line-height: 1.6; }
+.slab .btn { margin-top: auto; }
+.slab-standard :focus-visible, .slab-premium :focus-visible { outline-color: #fff; }
+
+.cmp { max-width: 1320px; margin: clamp(72px, 9vw, 130px) auto 0; padding: 0 clamp(4px, 2vw, 32px); }
+.cmp table { width: 100%; margin: 1.6rem 0 1.4rem; border-collapse: collapse; }
+.cmp th, .cmp td { height: 62px; border-bottom: 2px solid var(--color-ink); }
+.cmp thead th { width: 17%; font: 400 1.5rem/1 var(--font-display); text-transform: uppercase; }
+.cmp thead th:nth-child(3) { color: var(--color-red-deep); }
+.cmp tbody th { text-align: left; font-size: 1.12rem; font-weight: 600; }
+.cmp tbody td { text-align: center; }
+.cmp tbody td > span { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; vertical-align: middle; }
+.cmp svg { width: 17px; stroke-width: 3; }
+.cmp-yes { background: var(--color-red); color: #fff; }
+.cmp-no { color: var(--color-muted); }
+.cmp a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.cmp a:hover { color: var(--color-red-deep); }
+
+@media (max-width: 860px) {
+  .slabs { grid-template-columns: 1fr; }
+  .slab, .slab + .slab { padding: 36px 24px 48px; }
+  .slab-free { padding-bottom: calc(48px + 9vw) !important; }
+  .slab + .slab { margin-top: -9vw; padding-top: calc(36px + 7vw); }
+  .slab + .slab::before, .slab-standard::before { inset: 0 !important; clip-path: polygon(0 8vw, 100% 0, 100% 100%, 0 100%); }
+  .slab-standard { padding-bottom: calc(48px + 9vw) !important; }
+  .slab .swarm { width: min(78%, 320px); height: 56vw; max-height: 250px; }
+  .cmp th, .cmp td { height: 56px; }
+  .cmp thead th { width: 21%; font-size: clamp(.95rem, 4vw, 1.4rem); }
+  .cmp tbody th { padding-right: 10px; font-size: 1rem; line-height: 1.3; }
+  .cmp tbody td { font-size: .88rem; }
+}
