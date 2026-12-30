@@ -90,8 +90,8 @@ export function useUserPlan() {
     return () => { listeners.delete(cb) }
   }, [])
 
-  const plan = useSyncExternalStore(subscribe, () => cachedPlan)
-  const planLoading = useSyncExternalStore(subscribe, () => cachedLoading)
+  const plan = useSyncExternalStore(subscribe, () => cachedPlan, () => DEFAULT)
+  const planLoading = useSyncExternalStore(subscribe, () => cachedLoading, () => false)
 
   return { plan, planLoading }
 }
